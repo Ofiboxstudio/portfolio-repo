@@ -393,6 +393,16 @@ section{padding:120px 48px;position:relative}
 .video-card.col-8{grid-column:span 8}
 .video-card.col-6{grid-column:span 6}
 .video-card.col-12{grid-column:span 12}
+
+/* Shorts — vertical cards in their own row */
+.shorts-row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:32px 24px;
+  max-width:700px;
+}
+.video-card.short .video-thumb{aspect-ratio:9/16}
+.video-card.short .video-title{font-size:22px}
 .video-card.col-12 .video-thumb{aspect-ratio:21/9}
 .video-card.col-12 .video-title{font-size:clamp(28px,3vw,42px);max-width:80%}
 .video-card.col-12 .video-play{width:64px;height:64px;bottom:20px;right:20px}
@@ -1303,6 +1313,7 @@ html.lenis,html.lenis body{height:auto}
 .js-on .footer-top > div.is-in{opacity:1;transform:none}
 
 /* Staggered grids — delay only applies when transitioning to is-in */
+.js-on .shorts-row .video-card.is-in:nth-child(2){transition-delay:80ms}
 .js-on .video-grid .video-card.is-in:nth-child(2){transition-delay:80ms}
 .js-on .video-grid .video-card.is-in:nth-child(3){transition-delay:160ms}
 .js-on .video-grid .video-card.is-in:nth-child(4){transition-delay:240ms}
@@ -1373,6 +1384,8 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
   section{padding:80px 20px}
   .video-grid{grid-template-columns:1fr;gap:32px}
   .video-card.col-7,.video-card.col-5,.video-card.col-4,.video-card.col-8,.video-card.col-6,.video-card.col-12{grid-column:span 1}
+  .shorts-row{max-width:none;gap:24px 16px}
+  .video-card.short .video-title{font-size:18px}
   .video-card.col-12 .video-thumb{aspect-ratio:16/10}
   .about-grid{grid-template-columns:1fr;gap:48px}
   .contact{margin:0 20px;padding:56px 28px}
@@ -1461,9 +1474,42 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
   </div>
 </div> -->
 
-<!-- FEATURED -->
+<!-- SHORTS -->
 <section id="work">
-  <div class="section-label">01 — Latest Release</div>
+  <div class="section-label">01 — Shorts</div>
+  <h2 class="section-title">Vertical <em>cartoons.</em></h2>
+  <div class="shorts-row">
+
+    <a href="#" class="video-card short" data-video="_auoi4shLg8" data-orientation="vertical" data-hover="play">
+      <div class="video-thumb">
+        <div class="video-meta-top"><span>01</span><span>Short</span></div>
+        <img src="https://i.ytimg.com/vi/_auoi4shLg8/oardefault.jpg" alt="Julian Alvarez" loading="lazy">
+        <div class="video-play">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+        </div>
+      </div>
+      <h3 class="video-title">Julian Alvarez</h3>
+      <div class="video-meta">Short · Transfer-window comedy</div>
+    </a>
+
+    <a href="#" class="video-card short" data-video="70_PpmoGkS4" data-orientation="vertical" data-hover="play">
+      <div class="video-thumb">
+        <div class="video-meta-top"><span>02</span><span>Short</span></div>
+        <img src="https://i.ytimg.com/vi/70_PpmoGkS4/oardefault.jpg" alt="Lamine Yamal" loading="lazy">
+        <div class="video-play">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+        </div>
+      </div>
+      <h3 class="video-title">Lamine Yamal</h3>
+      <div class="video-meta">Short · World Cup celebration</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section id="latest">
+  <div class="section-label">02 — Latest Release</div>
   <h2 class="section-title">Top Cop — <em>Episode 2.</em></h2>
   <div class="featured" data-video="OxnM8Oxuaps" data-hover="play">
     <img src="https://i.ytimg.com/vi/OxnM8Oxuaps/maxresdefault.jpg" alt="Top Cop — The Bake Sale Burst">
@@ -1484,14 +1530,14 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
 
 <!-- VIDEO GRID -->
 <section>
-  <div class="section-label">02 — Selected Work</div>
+  <div class="section-label">03 — Selected Work</div>
   <h2 class="section-title">Original <em>cartoons.</em></h2>
   <div class="video-grid">
 
     <a href="#" class="video-card col-7" data-video="zMCLho3OIN4" data-hover="play">
       <div class="video-thumb">
         <div class="video-meta-top"><span>01</span><span>Short Film</span></div>
-        <img src="https://i.ytimg.com/vi/zMCLho3OIN4/maxresdefault.jpg" alt="The Last Ride">
+        <img src="https://i.ytimg.com/vi/zMCLho3OIN4/maxresdefault.jpg" alt="The Last Ride" loading="lazy">
         <div class="video-play">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
         </div>
@@ -1503,7 +1549,7 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
     <a href="#" class="video-card col-5" data-video="ktt-8QAbGt4" data-hover="play">
       <div class="video-thumb">
         <div class="video-meta-top"><span>02</span><span>Series</span></div>
-        <img src="https://i.ytimg.com/vi/ktt-8QAbGt4/maxresdefault.jpg" alt="Hopless Steve">
+        <img src="https://i.ytimg.com/vi/ktt-8QAbGt4/maxresdefault.jpg" alt="Hopless Steve" loading="lazy">
         <div class="video-play">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
         </div>
@@ -1515,7 +1561,7 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
     <a href="#" class="video-card col-4" data-video="M-8kea_v8fw" data-hover="play">
       <div class="video-thumb">
         <div class="video-meta-top"><span>03</span><span>Series</span></div>
-        <img src="https://i.ytimg.com/vi/M-8kea_v8fw/maxresdefault.jpg" alt="Fighter Joe">
+        <img src="https://i.ytimg.com/vi/M-8kea_v8fw/maxresdefault.jpg" alt="Fighter Joe" loading="lazy">
         <div class="video-play">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
         </div>
@@ -1527,7 +1573,7 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
     <a href="#" class="video-card col-4" data-video="c03U2NhlXJc" data-hover="play">
       <div class="video-thumb">
         <div class="video-meta-top"><span>04</span><span>Ep 1</span></div>
-        <img src="https://i.ytimg.com/vi/c03U2NhlXJc/maxresdefault.jpg" alt="Top Cop — The Gnome Caper">
+        <img src="https://i.ytimg.com/vi/c03U2NhlXJc/maxresdefault.jpg" alt="Top Cop — The Gnome Caper" loading="lazy">
         <div class="video-play">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
         </div>
@@ -1539,7 +1585,7 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
     <a href="#" class="video-card col-4" data-video="l3UhYSB_lkI" data-hover="play">
       <div class="video-thumb">
         <div class="video-meta-top"><span>05</span><span>Commercial</span></div>
-        <img src="https://i.ytimg.com/vi/l3UhYSB_lkI/maxresdefault.jpg" alt="Red Bull — Young Kid &amp; Grandpa">
+        <img src="https://i.ytimg.com/vi/l3UhYSB_lkI/maxresdefault.jpg" alt="Young Kid &amp; Grandpa" loading="lazy">
         <div class="video-play">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
         </div>
@@ -1548,10 +1594,10 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
       <div class="video-meta">Commercial · Brand spot · For Red Bull</div>
     </a>
 
-    <a href="#" class="video-card col-6" data-video="Ym5duM-yO3M" data-hover="play">
+    <a href="#" class="video-card col-4" data-video="Ym5duM-yO3M" data-hover="play">
       <div class="video-thumb">
         <div class="video-meta-top"><span>06</span><span>Commercial</span></div>
-        <img src="https://i.ytimg.com/vi/Ym5duM-yO3M/maxresdefault.jpg" alt="Web3 Crypto Ad">
+        <img src="https://i.ytimg.com/vi/Ym5duM-yO3M/maxresdefault.jpg" alt="Web3 Crypto Ad" loading="lazy">
         <div class="video-play">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
         </div>
@@ -1560,10 +1606,10 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
       <div class="video-meta">Commercial · Cinematic spot · Web3 client</div>
     </a>
 
-    <a href="#" class="video-card col-6" data-video="t9adybsNyNw" data-hover="play">
+    <a href="#" class="video-card col-4" data-video="t9adybsNyNw" data-hover="play">
       <div class="video-thumb">
         <div class="video-meta-top"><span>07</span><span>Trailer</span></div>
-        <img src="https://i.ytimg.com/vi/t9adybsNyNw/maxresdefault.jpg" alt="Cattle Cash — Trailer">
+        <img src="https://i.ytimg.com/vi/t9adybsNyNw/maxresdefault.jpg" alt="Cattle Cash" loading="lazy">
         <div class="video-play">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
         </div>
@@ -1572,10 +1618,10 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
       <div class="video-meta">Animated Trailer · Original</div>
     </a>
 
-    <a href="#" class="video-card col-6" data-video="otJ5G5YEHXE" data-hover="play">
+    <a href="#" class="video-card col-4" data-video="otJ5G5YEHXE" data-hover="play">
       <div class="video-thumb">
         <div class="video-meta-top"><span>08</span><span>Trailer</span></div>
-        <img src="https://i.ytimg.com/vi/otJ5G5YEHXE/maxresdefault.jpg" alt="Flipcash — Trailer">
+        <img src="https://i.ytimg.com/vi/otJ5G5YEHXE/maxresdefault.jpg" alt="Flipcash" loading="lazy">
         <div class="video-play">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
         </div>
@@ -1584,24 +1630,12 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
       <div class="video-meta">Animated Trailer · Original</div>
     </a>
 
-    <a href="#" class="video-card col-6" data-video="70_PpmoGkS4" data-orientation="vertical" data-hover="play">
-      <div class="video-thumb">
-        <div class="video-meta-top"><span>09</span><span>Short</span></div>
-        <img src="https://i.ytimg.com/vi/70_PpmoGkS4/maxresdefault.jpg" alt="Lamine Yamal after winning the world cup">
-        <div class="video-play">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
-        </div>
-      </div>
-      <h3 class="video-title">Lamine Yamal</h3>
-      <div class="video-meta">Short · World Cup celebration</div>
-    </a>
-
   </div>
 </section>
 
 <!-- ABOUT -->
 <section id="about">
-  <div class="section-label">03 — About</div>
+  <div class="section-label">04 — About</div>
   <h2 class="section-title" style="font-size:clamp(40px,5vw,72px);margin-bottom:32px;">Cartoons, made <em>differently.</em></h2>
   <p class="about-prose">
     I direct AI-native animation pipelines — <em>character consistency</em> across episodes, cinematic composition, shot-by-shot iteration. Every shot starts as a prompted storyboard, gets generated through trained models, and ends up hand-finished in post. Four years building a one-person studio that ships production-grade work.
@@ -1657,7 +1691,7 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
 
 <!-- PRACTICE — Hard problems -->
 <section id="practice">
-  <div class="section-label">04 — Practice</div>
+  <div class="section-label">05 — Practice</div>
   <h2 class="section-title">The hard <em>problems.</em></h2>
 
   <div class="practice-rows">
@@ -1735,7 +1769,7 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
 <template id="process-section-pending">
 <!-- PROCESS — Case study scaffold -->
 <section id="process">
-  <div class="section-label">05 — Process</div>
+  <div class="section-label">06 — Process</div>
   <h2 class="section-title">Top Cop, <em>broken down.</em></h2>
 
   <div class="process-intro">
@@ -1811,7 +1845,7 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
 
 <!-- STACK -->
 <section id="stack">
-  <div class="section-label">05 — The Stack</div>
+  <div class="section-label">06 — The Stack</div>
   <h2 class="section-title">Every <em>tool.</em></h2>
 
   <div class="stack-groups">
@@ -1959,7 +1993,7 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
   <div class="contact">
     <div class="contact-grid">
       <div class="contact-header">
-        <div class="section-label" style="color:var(--tangerine);">06 — Contact</div>
+        <div class="section-label" style="color:var(--tangerine);">07 — Contact</div>
         <h2 class="section-title" style="font-size:clamp(40px,6vw,80px);margin-bottom:0;">
           Pitch a <em style="color:var(--tangerine);">cartoon.</em>
         </h2>
