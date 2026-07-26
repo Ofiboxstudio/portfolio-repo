@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chidi Michael — Character & Visual Development</title>
+<meta name="description" content="Character reference sheets, prop & environment design, color direction, and AI-ready reference packs for original animated series.">
+<link rel="icon" type="image/png" href="toonshage-icon.png">
+<link rel="apple-touch-icon" href="toonshage-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js-on')</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --cream:#F4EFE5;
+  --offwhite:#FAF7F0;
+  --ink:#0F0F0E;
+  --tangerine:#FF5722;
+  --sage:#B8C5A3;
+  --stone:#8A8478;
+  --hairline:rgba(31,30,28,0.12);
+  --serif:'Instrument Serif',serif;
+  --sans:'Geist',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+
+html{scroll-behavior:auto}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:400;
+  line-height:1.5;
+  overflow-x:hidden;
+}
+@media (min-width:901px){body{cursor:none}}
+
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  opacity:0.06;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+
+/* Custom cursor */
+.cursor{
+  position:fixed;
+  width:14px;height:14px;
+  border-radius:50%;
+  background:var(--tangerine);
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width 0.3s,height 0.3s,background 0.3s;
+  mix-blend-mode:difference;
+  display:none;
+}
+@media (min-width:901px){.cursor{display:block}}
+.cursor.expand{width:64px;height:64px}
+
+/* Nav */
+nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  padding:20px 48px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:100;
+  background:rgba(244,239,229,0.7);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:0.5px solid var(--hairline);
+  transition:padding 0.4s cubic-bezier(0.16,1,0.3,1),background 0.4s ease;
+}
+nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
+.logo{display:inline-flex;align-items:center;text-decoration:none;transition:transform 0.3s ease,filter 0.3s ease}
+.logo:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.logo img{height:40px;width:40px;display:block;border-radius:10px}
+.nav-links{
+  display:flex;gap:32px;list-style:none;
+  font-family:var(--mono);font-size:11px;
+  letter-spacing:0.1em;text-transform:uppercase;
+}
+.nav-links a{color:var(--ink);text-decoration:none;position:relative}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;
+  background:var(--tangerine);transform:scaleX(0);transform-origin:right;
+  transition:transform 0.3s ease;
+}
+.nav-links a:hover::after,.nav-links a.is-active::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;
+  letter-spacing:0.1em;text-transform:uppercase;
+  text-decoration:none;color:var(--ink);
+}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--tangerine);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.35}}
+.nav-progress{
+  position:absolute;bottom:-1px;left:0;height:1px;
+  background:var(--tangerine);width:0%;transform-origin:left;
+  pointer-events:none;z-index:1;
+}
+
+/* Hero */
+.hero{
+  min-height:92vh;
+  padding:160px 48px 80px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--stone);margin-bottom:40px;
+  display:flex;align-items:center;gap:12px;
+}
+.eyebrow-line{width:40px;height:1px;background:var(--ink)}
+.hero-headline{
+  font-family:var(--serif);
+  font-size:clamp(56px,10vw,168px);
+  line-height:0.9;
+  letter-spacing:-0.03em;
+  font-weight:400;
+  max-width:14ch;
+}
+.hero-headline em{color:var(--tangerine);font-style:italic}
+.hero-meta{
+  margin-top:56px;
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  padding-top:24px;
+  border-top:0.5px solid var(--hairline);
+  gap:32px;
+  flex-wrap:wrap;
+}
+.hero-tagline{max-width:520px;font-size:16px;line-height:1.6}
+.hero-tagline em{font-family:var(--serif);font-style:italic;color:var(--tangerine);font-size:19px}
+.hero-cta{
+  background:var(--ink);color:var(--cream);
+  padding:16px 28px;border-radius:999px;
+  font-family:var(--mono);font-size:11px;letter-spacing:0.1em;
+  text-transform:uppercase;text-decoration:none;
+  display:inline-flex;align-items:center;gap:12px;
+  transition:background 0.3s,color 0.3s,transform 0.3s;
+  white-space:nowrap;font-weight:500;
+}
+.hero-cta:hover{background:var(--tangerine);color:var(--ink);transform:translateY(-2px)}
+
+/* Sections */
+section{padding:120px 48px;position:relative}
+.section-label{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--stone);margin-bottom:24px;
+  display:flex;align-items:center;gap:12px;
+}
+.section-label::before{content:'';width:32px;height:1px;background:var(--stone)}
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(42px,6.5vw,88px);
+  line-height:0.95;letter-spacing:-0.025em;
+  margin-bottom:24px;max-width:900px;font-weight:400;
+}
+.section-title em{color:var(--tangerine);font-style:italic}
+.section-intro{
+  font-size:16px;line-height:1.65;max-width:600px;
+  color:var(--ink);margin-bottom:64px;
+}
+.section-intro em{font-family:var(--serif);font-style:italic;color:var(--tangerine);font-size:19px}
+
+/* === CHARACTER SHEETS === */
+.char-sheets{display:flex;flex-direction:column;gap:120px}
+.char-sheet{display:flex;flex-direction:column;gap:28px}
+.char-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:24px;padding-bottom:20px;border-bottom:1px solid var(--ink);
+  flex-wrap:wrap;
+}
+.char-name{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(32px,4.5vw,60px);line-height:1;
+  letter-spacing:-0.02em;
+}
+.char-name em{color:var(--tangerine)}
+.char-tags{
+  display:flex;gap:10px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:10px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--stone);
+}
+.char-tag{
+  border:0.5px solid var(--hairline);border-radius:999px;
+  padding:6px 12px;background:var(--offwhite);
+}
+.char-tag.is-accent{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+
+/* Turnaround — the centerpiece */
+.char-turnaround{
+  background:var(--offwhite);
+  border:0.5px solid var(--hairline);
+  border-radius:14px;
+  aspect-ratio:16/7;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.char-turnaround img{width:100%;height:100%;object-fit:cover;display:block}
+.asset-ph{
+  text-align:center;font-family:var(--mono);font-size:10px;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--stone);
+  padding:24px;line-height:1.7;
+}
+.asset-ph::before{
+  content:'✦';display:block;font-family:var(--serif);font-style:italic;
+  font-size:34px;color:var(--tangerine);margin-bottom:14px;font-weight:normal;
+}
+.asset-ph small{display:block;margin-top:8px;font-size:9px;color:var(--stone);opacity:0.7;text-transform:none;letter-spacing:0.05em}
+
+/* Sub-row: expressions + palette + meta */
+.char-detail{
+  display:grid;
+  grid-template-columns:1.4fr 0.9fr;
+  gap:28px;
+  align-items:stretch;
+}
+.char-expressions{display:flex;flex-direction:column;gap:12px}
+.char-sub-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--stone);
+}
+.expr-strip{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:12px;
+}
+.expr-tile{
+  background:var(--offwhite);border:0.5px solid var(--hairline);
+  border-radius:10px;aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.expr-tile img{width:100%;height:100%;object-fit:cover}
+.expr-tile span{
+  font-family:var(--mono);font-size:8.5px;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--stone);text-align:center;padding:4px;
+}
+.expr-tile::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 70%,rgba(15,15,14,0.04));
+  pointer-events:none;
+}
+
+.char-side{display:flex;flex-direction:column;gap:24px}
+.char-palette{display:flex;flex-direction:column;gap:12px}
+.palette-row{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{
+  display:flex;flex-direction:column;gap:6px;align-items:center;
+}
+.swatch-chip{
+  width:48px;height:48px;border-radius:8px;
+  border:0.5px solid var(--hairline);
+}
+.swatch-hex{
+  font-family:var(--mono);font-size:8.5px;letter-spacing:0.04em;
+  color:var(--stone);
+}
+.char-spec{display:flex;flex-direction:column;gap:10px}
+.spec-row{
+  display:grid;grid-template-columns:88px 1fr;gap:14px;
+  font-family:var(--mono);font-size:11px;letter-spacing:0.04em;
+  padding-bottom:8px;border-bottom:0.5px solid var(--hairline);
+}
+.spec-row dt{color:var(--stone);text-transform:uppercase}
+.spec-row dd{color:var(--ink)}
+
+/* === ASSET GRID (props / environments) === */
+.asset-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:28px 24px;
+}
+.asset-card{display:flex;flex-direction:column;gap:14px}
+.asset-card.col-6{grid-column:span 6}
+.asset-card.col-4{grid-column:span 4}
+.asset-card.col-8{grid-column:span 8}
+.asset-frame{
+  background:var(--offwhite);border:0.5px solid var(--hairline);
+  border-radius:12px;aspect-ratio:4/3;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.asset-frame.is-wide{aspect-ratio:16/9}
+.asset-frame img{width:100%;height:100%;object-fit:cover}
+.asset-caption{display:flex;flex-direction:column;gap:4px}
+.asset-title{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.1}
+.asset-desc{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--stone);
+}
+
+/* === STYLE / COLOR DIRECTION === */
+.style-boards{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.style-board{
+  background:var(--offwhite);border:0.5px solid var(--hairline);
+  border-radius:14px;padding:28px;
+  display:flex;flex-direction:column;gap:20px;
+}
+.style-board-title{
+  font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.1;
+}
+.style-board-title em{color:var(--tangerine)}
+.style-board-desc{font-size:14px;line-height:1.6;color:var(--ink)}
+.style-swatches{display:flex;gap:8px;flex-wrap:wrap}
+.style-swatch{
+  flex:1;min-width:40px;height:64px;border-radius:8px;
+  border:0.5px solid var(--hairline);
+  position:relative;
+}
+.style-swatch span{
+  position:absolute;bottom:6px;left:0;right:0;text-align:center;
+  font-family:var(--mono);font-size:8px;letter-spacing:0.04em;
+  color:rgba(255,255,255,0.85);mix-blend-mode:difference;
+}
+.style-rules{display:flex;flex-direction:column;gap:8px}
+.style-rule{
+  display:flex;gap:10px;align-items:baseline;
+  font-size:13px;line-height:1.5;
+}
+.style-rule::before{content:'✦';color:var(--tangerine);font-family:var(--serif);font-style:italic;font-size:14px}
+
+/* === REFERENCE PACK === */
+.refpack{
+  background:var(--ink);color:var(--cream);
+  border-radius:20px;padding:64px;
+  display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:center;
+}
+.refpack-copy h3{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(28px,3.4vw,44px);line-height:1.1;margin-bottom:20px;
+}
+.refpack-copy h3 em{color:var(--tangerine)}
+.refpack-copy p{font-size:15px;line-height:1.65;color:rgba(244,239,229,0.75);max-width:440px;margin-bottom:16px}
+.refpack-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.refpack-item{
+  border:0.5px solid rgba(244,239,229,0.18);
+  border-radius:10px;padding:18px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.refpack-item-num{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--tangerine)}
+.refpack-item-name{font-family:var(--serif);font-style:italic;font-size:18px}
+.refpack-item-desc{font-family:var(--mono);font-size:9.5px;letter-spacing:0.04em;color:rgba(244,239,229,0.55);line-height:1.5;text-transform:uppercase}
+
+/* === WORKFLOW === */
+.workflow-rows{display:flex;flex-direction:column;margin-top:8px}
+.workflow-row{
+  display:grid;grid-template-columns:56px minmax(0,0.9fr) minmax(280px,1.1fr);
+  gap:32px;align-items:start;padding:36px 0;
+  border-top:0.5px solid var(--hairline);
+}
+.workflow-row:last-child{border-bottom:0.5px solid var(--hairline)}
+.workflow-num{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--tangerine);padding-top:8px}
+.workflow-claim{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(24px,2.8vw,34px);line-height:1.1;letter-spacing:-0.015em;
+}
+.workflow-claim em{color:var(--tangerine)}
+.workflow-detail{font-size:14.5px;line-height:1.6;color:var(--stone)}
+.workflow-detail strong{color:var(--ink);font-weight:500}
+
+/* === TOOLS === */
+.tool-rows{display:flex;flex-direction:column;margin-top:8px}
+.tool-row{
+  display:grid;grid-template-columns:48px minmax(0,1.4fr) minmax(260px,1fr);
+  align-items:baseline;gap:32px;padding:24px 0;
+  border-bottom:0.5px solid var(--hairline);
+}
+.tool-num{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--stone)}
+.tool-name{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(22px,2.6vw,32px);line-height:1.05;
+}
+.tool-use{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:0.02em;
+  color:var(--stone);line-height:1.6;
+}
+
+/* === CONTACT === */
+.contact{
+  background:var(--ink);color:var(--cream);
+  border-radius:24px;margin:0 48px;padding:80px 64px;
+  text-align:center;
+}
+.contact .section-label{justify-content:center;color:var(--tangerine)}
+.contact .section-label::before{display:none}
+.contact-title{
+  font-family:var(--serif);font-size:clamp(40px,6vw,80px);
+  line-height:0.95;letter-spacing:-0.025em;margin-bottom:24px;
+}
+.contact-title em{color:var(--tangerine);font-style:italic}
+.contact-prose{font-size:16px;line-height:1.6;max-width:480px;margin:0 auto 36px;color:rgba(244,239,229,0.72)}
+.contact-email{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--tangerine);color:var(--ink);
+  padding:18px 32px;border-radius:999px;
+  font-family:var(--mono);font-size:12px;letter-spacing:0.1em;
+  text-transform:uppercase;text-decoration:none;font-weight:500;
+  transition:transform 0.3s ease,box-shadow 0.3s ease;
+}
+.contact-email:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(255,87,34,0.6)}
+
+/* === FOOTER === */
+footer{padding:120px 48px 48px;border-top:0.5px solid var(--hairline);margin-top:80px}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-bottom:80px;flex-wrap:wrap}
+.footer-headline{font-family:var(--serif);font-size:clamp(40px,5vw,68px);line-height:0.95;letter-spacing:-0.025em;font-weight:400;max-width:14ch}
+.footer-headline em{font-style:italic;color:var(--tangerine)}
+.footer-links{display:flex;gap:32px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase}
+.footer-links a{color:var(--ink);text-decoration:none;transition:color 0.3s}
+.footer-links a:hover{color:var(--tangerine)}
+.footer-bottom{
+  display:flex;justify-content:space-between;
+  font-family:var(--mono);font-size:11px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--stone);
+  padding-top:32px;border-top:0.5px solid var(--hairline);
+  flex-wrap:wrap;gap:16px;
+}
+
+/* === Reveals === */
+.js-on .section-label,
+.js-on .section-title,
+.js-on .section-intro,
+.js-on .char-sheet,
+.js-on .asset-card,
+.js-on .style-board,
+.js-on .refpack,
+.js-on .workflow-row,
+.js-on .tool-row,
+.js-on .contact,
+.js-on .footer-top{
+  opacity:0;transform:translateY(36px);
+  transition:opacity 0.85s cubic-bezier(0.16,1,0.3,1),transform 0.85s cubic-bezier(0.16,1,0.3,1);
+  will-change:opacity,transform;
+}
+.js-on .section-label.is-in,
+.js-on .section-title.is-in,
+.js-on .section-intro.is-in,
+.js-on .char-sheet.is-in,
+.js-on .asset-card.is-in,
+.js-on .style-board.is-in,
+.js-on .refpack.is-in,
+.js-on .workflow-row.is-in,
+.js-on .tool-row.is-in,
+.js-on .contact.is-in,
+.js-on .footer-top.is-in{opacity:1;transform:none}
+
+.js-on .asset-grid .asset-card.is-in:nth-child(2){transition-delay:80ms}
+.js-on .asset-grid .asset-card.is-in:nth-child(3){transition-delay:160ms}
+.js-on .asset-grid .asset-card.is-in:nth-child(4){transition-delay:240ms}
+.js-on .workflow-rows .workflow-row.is-in:nth-child(2){transition-delay:90ms}
+.js-on .workflow-rows .workflow-row.is-in:nth-child(3){transition-delay:180ms}
+.js-on .workflow-rows .workflow-row.is-in:nth-child(4){transition-delay:270ms}
+
+@media (prefers-reduced-motion:reduce){
+  .js-on .section-label,.js-on .section-title,.js-on .section-intro,
+  .js-on .char-sheet,.js-on .asset-card,.js-on .style-board,.js-on .refpack,
+  .js-on .workflow-row,.js-on .tool-row,.js-on .contact,.js-on .footer-top{
+    opacity:1;transform:none;transition:none;
+  }
+}
+
+/* === Responsive === */
+@media (max-width:900px){
+  nav{padding:16px 20px}
+  nav.is-scrolled{padding:10px 20px}
+  .nav-links{display:none}
+  .hero{padding:120px 20px 60px;min-height:auto}
+  .hero-headline{font-size:52px}
+  .hero-meta{flex-direction:column;align-items:flex-start;gap:24px}
+  section{padding:80px 20px}
+  .char-sheets{gap:80px}
+  .char-turnaround{aspect-ratio:16/9}
+  .char-detail{grid-template-columns:1fr;gap:24px}
+  .expr-strip{grid-template-columns:repeat(5,1fr);gap:8px}
+  .asset-grid{grid-template-columns:1fr;gap:28px}
+  .asset-card.col-6,.asset-card.col-4,.asset-card.col-8{grid-column:span 1}
+  .style-boards{grid-template-columns:1fr;gap:24px}
+  .refpack{grid-template-columns:1fr;gap:32px;padding:40px 28px}
+  .refpack-list{grid-template-columns:1fr}
+  .workflow-row{grid-template-columns:36px 1fr;gap:14px 18px;padding:28px 0}
+  .workflow-row .workflow-detail{grid-column:2}
+  .tool-row{grid-template-columns:32px 1fr;gap:6px 18px}
+  .tool-row .tool-use{grid-column:2;align-self:auto}
+  .contact{margin:0 20px;padding:56px 28px}
+  footer{padding:80px 20px 32px}
+}
+@media (max-width:480px){
+  .expr-strip{grid-template-columns:repeat(3,1fr)}
+  .swatch-chip{width:40px;height:40px}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <a class="logo" href="index.html" aria-label="Back to films">
+    <img src="toonshage-icon.png" alt="Toonshade">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#characters">Characters</a></li>
+    <li><a href="#assets">Props</a></li>
+    <li><a href="#style">Style</a></li>
+    <li><a href="#workflow">Workflow</a></li>
+    <li><a href="index.html">Films ↗</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">
+    <span class="nav-dot"></span>
+    Open to projects
+  </a>
+  <div class="nav-progress" id="navProgress"></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="eyebrow"><span class="eyebrow-line"></span>Character &amp; Visual Development · For AI-native production</div>
+  <h1 class="hero-headline">Designing the <em>characters</em> a series runs on.</h1>
+  <div class="hero-meta">
+    <p class="hero-tagline">I build the visual foundation for original animated series — <em>character reference sheets</em>, props, environments, and color direction, packaged so AI filmmakers can generate on-model across every episode.</p>
+    <a href="#characters" class="hero-cta">See the sheets <span>→</span></a>
+  </div>
+</section>
+
+<!-- ============================================================
+     01 — CHARACTER SHEETS
+     Centerpiece. Each character = turnaround + expressions + palette + spec.
+     Replace every .asset-ph / .expr-tile span / swatch hex with real assets.
+     Asset naming convention (drop into /assets/sheets/):
+       <character>-turnaround.png   — 8-angle rotation sheet
+       <character>-expr-<name>.png  — expression tiles
+     ============================================================ -->
+<section id="characters">
+  <div class="section-label">01 — Character Sheets</div>
+  <h2 class="section-title">On-model, <em>every angle.</em></h2>
+  <p class="section-intro">Each character ships as a complete reference document: an 8-angle turnaround, an expression range, a locked color palette, and a written design spec. Generated with rotation prompting in Nano Banana 2 &amp; GPT-Image-2, then compiled into a single <em>source of truth</em> any generation pipeline can pull from.</p>
+
+  <div class="char-sheets">
+
+    <!-- ===== CHARACTER 1 — TOP COP ===== -->
+    <div class="char-sheet">
+      <div class="char-head">
+        <div class="char-name">Top <em>Cop</em></div>
+        <div class="char-tags">
+          <span class="char-tag is-accent">Lead</span>
+          <span class="char-tag">Comedy series</span>
+          <span class="char-tag">2 episodes shipped</span>
+          <span class="char-tag">Custom LoRA</span>
+        </div>
+      </div>
+
+      <!-- Turnaround -->
+      <div class="char-turnaround">
+        <!-- Replace with: assets/sheets/topcop-turnaround.png (8 angles: front, 3/4 L, side L, 3/4 back L, back, 3/4 back R, side R, 3/4 front R) -->
+        <span class="asset-ph">Top Cop — 8-angle turnaround
+          <small>front · 3/4 · profile · back · scale</small>
+        </span>
+      </div>
+
+      <!-- Expressions + side panel -->
+      <div class="char-detail">
+        <div class="char-expressions">
+          <span class="char-sub-label">Expression range</span>
+          <div class="expr-strip">
+            <!-- Replace each tile with: assets/sheets/topcop-expr-*.png -->
+            <div class="expr-tile"><span>Neutral</span></div>
+            <div class="expr-tile"><span>Smug</span></div>
+            <div class="expr-tile"><span>Angry</span></div>
+            <div class="expr-tile"><span>Panic</span></div>
+            <div class="expr-tile"><span>Deadpan</span></div>
+          </div>
+        </div>
+
+        <div class="char-side">
+          <div class="char-palette">
+            <span class="char-sub-label">Color palette</span>
+            <div class="palette-row">
+              <!-- Replace hex values with the character's locked colors -->
+              <div class="swatch"><div class="swatch-chip" style="background:#1B3A5B"></div><span class="swatch-hex">#1B3A5B</span></div>
+              <div class="swatch"><div class="swatch-chip" style="background:#E8C16C"></div><span class="swatch-hex">#E8C16C</span></div>
+              <div class="swatch"><div class="swatch-chip" style="background:#C44E3D"></div><span class="swatch-hex">#C44E3D</span></div>
+              <div class="swatch"><div class="swatch-chip" style="background:#2A2A28"></div><span class="swatch-hex">#2A2A28</span></div>
+              <div class="swatch"><div class="swatch-chip" style="background:#F2E9D8"></div><span class="swatch-hex">#F2E9D8</span></div>
+            </div>
+          </div>
+          <dl class="char-spec">
+            <div class="spec-row"><dt>Build</dt><dd>Stocky, short, top-heavy</dd></div>
+            <div class="spec-row"><dt>Signature</dt><dd>Aviators + oversized badge</dd></div>
+            <div class="spec-row"><dt>Shape lang.</dt><dd>Circles + squares, no sharp edges</dd></div>
+            <div class="spec-row"><dt>Refs used</dt><dd>120 — for LoRA training</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CHARACTER 2 — HOPLESS STEVE ===== -->
+    <div class="char-sheet">
+      <div class="char-head">
+        <div class="char-name">Hopless <em>Steve</em></div>
+        <div class="char-tags">
+          <span class="char-tag is-accent">Lead</span>
+          <span class="char-tag">Animated series</span>
+          <span class="char-tag">Character consistency</span>
+        </div>
+      </div>
+
+      <div class="char-turnaround">
+        <!-- Replace with: assets/sheets/steve-turnaround.png -->
+        <span class="asset-ph">Hopless Steve — 8-angle turnaround
+          <small>front · 3/4 · profile · back · scale</small>
+        </span>
+      </div>
+
+      <div class="char-detail">
+        <div class="char-expressions">
+          <span class="char-sub-label">Expression range</span>
+          <div class="expr-strip">
+            <div class="expr-tile"><span>Neutral</span></div>
+            <div class="expr-tile"><span>Hopeful</span></div>
+            <div class="expr-tile"><span>Defeated</span></div>
+            <div class="expr-tile"><span>Shocked</span></div>
+            <div class="expr-tile"><span>Smile</span></div>
+          </div>
+        </div>
+        <div class="char-side">
+          <div class="char-palette">
+            <span class="char-sub-label">Color palette</span>
+            <div class="palette-row">
+              <div class="swatch"><div class="swatch-chip" style="background:#5B7B4A"></div><span class="swatch-hex">#5B7B4A</span></div>
+              <div class="swatch"><div class="swatch-chip" style="background:#D98E4A"></div><span class="swatch-hex">#D98E4A</span></div>
+              <div class="swatch"><div class="swatch-chip" style="background:#E7D2A8"></div><span class="swatch-hex">#E7D2A8</span></div>
+              <div class="swatch"><div class="swatch-chip" style="background:#3A332C"></div><span class="swatch-hex">#3A332C</span></div>
+              <div class="swatch"><div class="swatch-chip" style="background:#F2E9D8"></div><span class="swatch-hex">#F2E9D8</span></div>
+            </div>
+          </div>
+          <dl class="char-spec">
+            <div class="spec-row"><dt>Build</dt><dd>Tall, lanky, slumped</dd></div>
+            <div class="spec-row"><dt>Signature</dt><dd>Worn jacket, tired eyes</dd></div>
+            <div class="spec-row"><dt>Shape lang.</dt><dd>Long verticals, drooping lines</dd></div>
+            <div class="spec-row"><dt>Refs used</dt><dd>—</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CHARACTER 3 — FIGHTER JOE ===== -->
+    <div class="char-sheet">
+      <div class="char-head">
+        <div class="char-name">Fighter <em>Joe</em></div>
+        <div class="char-tags">
+          <span class="char-tag is-accent">Lead</span>
+          <span class="char-tag">Action series</span>
+          <span class="char-tag">Character design</span>
+        </div>
+      </div>
+
+      <div class="char-turnaround">
+        <!-- Replace with: assets/sheets/joe-turnaround.png -->
+        <span class="asset-ph">Fighter Joe — 8-angle turnaround
+          <small>front · 3/4 · profile · back · scale</small>
+        </span>
+      </div>
+
+      <div class="char-detail">
+        <div class="char-expressions">
+          <span class="char-sub-label">Expression range</span>
+          <div class="expr-strip">
+            <div class="expr-tile"><span>Neutral</span></div>
+            <div class="expr-tile"><span>Focused</span></div>
+            <div class="expr-tile"><span>Rage</span></div>
+            <div class="expr-tile"><span>Pain</span></div>
+            <div class="expr-tile"><span>Grin</span></div>
+          </div>
+        </div>
+        <div class="char-side">
+          <div class="char-palette">
+            <span class="char-sub-label">Color palette</span>
+            <div class="palette-row">
+              <div class="swatch"><div class="swatch-chip" style="background:#8C2B2B"></div><span class="swatch-hex">#8C2B2B</span></div>
+              <div class="swatch"><div class="swatch-chip" style="background:#2C3E50"></div><span class="swatch-hex">#2C3E50</span></div>
+              <div class="swatch"><div class="swatch-chip" style="background:#D4A24E"></div><span class="swatch-hex">#D4A24E</span></div>
+              <div class="swatch"><div class="swatch-chip" style="background:#1A1A18"></div><span class="swatch-hex">#1A1A18</span></div>
+              <div class="swatch"><div class="swatch-chip" style="background:#E2D6C0"></div><span class="swatch-hex">#E2D6C0</span></div>
+            </div>
+          </div>
+          <dl class="char-spec">
+            <div class="spec-row"><dt>Build</dt><dd>Athletic, broad-shouldered</dd></div>
+            <div class="spec-row"><dt>Signature</dt><dd>Scarred brow, taped hands</dd></div>
+            <div class="spec-row"><dt>Shape lang.</dt><dd>Sharp angles, strong diagonals</dd></div>
+            <div class="spec-row"><dt>Refs used</dt><dd>—</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     02 — PROPS & ENVIRONMENTS
+     ============================================================ -->
+<section id="assets">
+  <div class="section-label">02 — Props &amp; Worldbuilding</div>
+  <h2 class="section-title">The <em>world</em> around them.</h2>
+  <p class="section-intro">Characters don't hold consistency alone. Every recurring prop, vehicle, and location gets its own locked reference — material, color, and lighting callouts — so the world stays the same from shot one to the season finale.</p>
+
+  <div class="asset-grid">
+    <div class="asset-card col-8">
+      <div class="asset-frame is-wide">
+        <!-- Replace with: assets/env/bakery-interior.png -->
+        <span class="asset-ph">Bakery interior — key location<br><small>layout · materials · lighting plan</small></span>
+      </div>
+      <div class="asset-caption">
+        <span class="asset-title">The Bakery</span>
+        <span class="asset-desc">Environment · Top Cop Ep 2 · Master reference</span>
+      </div>
+    </div>
+    <div class="asset-card col-4">
+      <div class="asset-frame">
+        <!-- Replace with: assets/props/badge.png -->
+        <span class="asset-ph">Badge &amp; gear<br><small>hero prop</small></span>
+      </div>
+      <div class="asset-caption">
+        <span class="asset-title">Badge + Belt</span>
+        <span class="asset-desc">Prop sheet · Material callouts</span>
+      </div>
+    </div>
+    <div class="asset-card col-4">
+      <div class="asset-frame">
+        <!-- Replace with: assets/props/cruiser.png -->
+        <span class="asset-ph">Patrol cruiser<br><small>3/4 + side + detail</small></span>
+      </div>
+      <div class="asset-caption">
+        <span class="asset-title">The Cruiser</span>
+        <span class="asset-desc">Vehicle · Multi-angle reference</span>
+      </div>
+    </div>
+    <div class="asset-card col-4">
+      <div class="asset-frame">
+        <!-- Replace with: assets/env/town-street.png -->
+        <span class="asset-ph">Town street<br><small>establishing shot</small></span>
+      </div>
+      <div class="asset-caption">
+        <span class="asset-title">Main Street</span>
+        <span class="asset-desc">Environment · Establishing</span>
+      </div>
+    </div>
+    <div class="asset-card col-4">
+      <div class="asset-frame">
+        <!-- Replace with: assets/props/set-dressing.png -->
+        <span class="asset-ph">Set dressing kit<br><small>recurring objects</small></span>
+      </div>
+      <div class="asset-caption">
+        <span class="asset-title">Set Dressing</span>
+        <span class="asset-desc">Prop library · Continuity pack</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     03 — COLOR & STYLE DIRECTION
+     ============================================================ -->
+<section id="style">
+  <div class="section-label">03 — Style Direction</div>
+  <h2 class="section-title">A look you can <em>repeat.</em></h2>
+  <p class="section-intro">Each series gets a visual rulebook — palette, line treatment, lighting logic, and shape language — written down so every shot, no matter who generates it, lands in the same world.</p>
+
+  <div class="style-boards">
+    <div class="style-board">
+      <div class="style-board-title">Top Cop — <em>warm noir comedy.</em></div>
+      <p class="style-board-desc">Saturated daytime palette with hard shadows. Reads as comedy first, but lit like a crime show — the joke is in the contrast.</p>
+      <div class="style-swatches">
+        <div class="style-swatch" style="background:#1B3A5B"><span>Navy</span></div>
+        <div class="style-swatch" style="background:#E8C16C"><span>Gold</span></div>
+        <div class="style-swatch" style="background:#C44E3D"><span>Brick</span></div>
+        <div class="style-swatch" style="background:#F2E9D8"><span>Cream</span></div>
+        <div class="style-swatch" style="background:#2A2A28"><span>Ink</span></div>
+      </div>
+      <div class="style-rules">
+        <div class="style-rule">Bold outlines, no gradients on character fills</div>
+        <div class="style-rule">Hard single-source key light, warm</div>
+        <div class="style-rule">Rounded shape language for all heroes</div>
+      </div>
+    </div>
+
+    <div class="style-board">
+      <div class="style-board-title">Fighter Joe — <em>gritty action.</em></div>
+      <p class="style-board-desc">Desaturated, high-contrast, cool shadows with warm rim light. Heavier line weight, more texture, more grain.</p>
+      <div class="style-swatches">
+        <div class="style-swatch" style="background:#8C2B2B"><span>Blood</span></div>
+        <div class="style-swatch" style="background:#2C3E50"><span>Steel</span></div>
+        <div class="style-swatch" style="background:#D4A24E"><span>Rim</span></div>
+        <div class="style-swatch" style="background:#1A1A18"><span>Black</span></div>
+        <div class="style-swatch" style="background:#E2D6C0"><span>Bone</span></div>
+      </div>
+      <div class="style-rules">
+        <div class="style-rule">Heavy line weight, visible texture</div>
+        <div class="style-rule">Cool key, warm rim, deep shadows</div>
+        <div class="style-rule">Sharp, angular shape language</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     04 — REFERENCE PACK (the AI-pipeline angle)
+     ============================================================ -->
+<section id="refpack">
+  <div class="refpack">
+    <div class="refpack-copy">
+      <h3>Built for the <em>pipeline,</em> not the wall.</h3>
+      <p>A reference sheet is only useful if a model can act on it. Every pack ships organized, named, and prompt-ready — so an AI filmmaker drops it in and generates on-model from shot one.</p>
+      <p>Consistency isn't a happy accident. It's a system, handed off clean.</p>
+    </div>
+    <div class="refpack-list">
+      <div class="refpack-item">
+        <span class="refpack-item-num">01</span>
+        <span class="refpack-item-name">Turnaround</span>
+        <span class="refpack-item-desc">8 angles, consistent lighting</span>
+      </div>
+      <div class="refpack-item">
+        <span class="refpack-item-num">02</span>
+        <span class="refpack-item-name">Expressions</span>
+        <span class="refpack-item-desc">Labeled emotion range</span>
+      </div>
+      <div class="refpack-item">
+        <span class="refpack-item-num">03</span>
+        <span class="refpack-item-name">Palette</span>
+        <span class="refpack-item-desc">Locked hex values</span>
+      </div>
+      <div class="refpack-item">
+        <span class="refpack-item-num">04</span>
+        <span class="refpack-item-name">Prompt notes</span>
+        <span class="refpack-item-desc">Per-model phrasing that holds</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     05 — WORKFLOW
+     ============================================================ -->
+<section id="workflow">
+  <div class="section-label">05 — Workflow</div>
+  <h2 class="section-title">How a sheet gets <em>made.</em></h2>
+
+  <div class="workflow-rows">
+    <div class="workflow-row">
+      <span class="workflow-num">01</span>
+      <div class="workflow-claim">Lock the <em>canonical frame.</em></div>
+      <div class="workflow-detail"><strong>Front view first.</strong> 20+ iterations until one read is the character — the reference everything else is built from. Silhouette, proportion, and shape language get decided here.</div>
+    </div>
+    <div class="workflow-row">
+      <span class="workflow-num">02</span>
+      <div class="workflow-claim">Rotate with <em>prompt control.</em></div>
+      <div class="workflow-detail"><strong>Nano Banana 2 + GPT-Image-2.</strong> Feed the canonical frame, prompt each angle of the turnaround. Identity-persistence prompting keeps the face the same across all 8 views.</div>
+    </div>
+    <div class="workflow-row">
+      <span class="workflow-num">03</span>
+      <div class="workflow-claim">Build the <em>expression range.</em></div>
+      <div class="workflow-detail"><strong>Same canonical base.</strong> Generate the emotion set — neutral through extreme — so animators have the full acting range on one sheet, not guessed per shot.</div>
+    </div>
+    <div class="workflow-row">
+      <span class="workflow-num">04</span>
+      <div class="workflow-claim">Compile &amp; <em>document.</em></div>
+      <div class="workflow-detail"><strong>One production document.</strong> Turnaround, expressions, palette, and prompt notes laid out in a labeled grid, versioned, and handed to the pipeline as the single source of truth.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     06 — TOOLS
+     ============================================================ -->
+<section id="tools">
+  <div class="section-label">06 — Tools</div>
+  <h2 class="section-title">What I <em>design with.</em></h2>
+
+  <div class="tool-rows">
+    <div class="tool-row">
+      <span class="tool-num">01</span>
+      <span class="tool-name">Nano Banana 2</span>
+      <span class="tool-use">Identity-consistent turnarounds and rotation prompting</span>
+    </div>
+    <div class="tool-row">
+      <span class="tool-num">02</span>
+      <span class="tool-name">GPT-Image-2</span>
+      <span class="tool-use">Character sheets and precise edits with text control</span>
+    </div>
+    <div class="tool-row">
+      <span class="tool-num">03</span>
+      <span class="tool-name">Midjourney</span>
+      <span class="tool-use">Style exploration and stylized base concepts</span>
+    </div>
+    <div class="tool-row">
+      <span class="tool-num">04</span>
+      <span class="tool-name">FLUX.2</span>
+      <span class="tool-use">High-fidelity environments and multi-reference scenes</span>
+    </div>
+    <div class="tool-row">
+      <span class="tool-num">05</span>
+      <span class="tool-name">Custom LoRAs</span>
+      <span class="tool-use">Character models trained from the sheets, for recurring leads</span>
+    </div>
+    <div class="tool-row">
+      <span class="tool-num">06</span>
+      <span class="tool-name">Photoshop</span>
+      <span class="tool-use">Cleanup, compositing, and reference-pack layout</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     07 — CONTACT
+     ============================================================ -->
+<section id="contact" style="padding:0;">
+  <div class="contact">
+    <div class="section-label">07 — Contact</div>
+    <h2 class="contact-title">Need characters that <em>hold?</em></h2>
+    <p class="contact-prose">Building an original series and need a visual foundation your pipeline can run on? Send me the brief — I'll send back a reference pack.</p>
+    <a href="mailto:hello@toonshade.com" class="contact-email">hello@toonshade.com →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <h3 class="footer-headline">Designing the worlds, <em>shot by shot.</em></h3>
+    <div class="footer-links">
+      <a href="index.html">Films</a>
+      <a href="#characters">Characters</a>
+      <a href="#assets">Props</a>
+      <a href="#style">Style</a>
+      <a href="mailto:hello@toonshade.com">Email</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 — Chidi Michael / Toonshade</div>
+    <div>Character &amp; Visual Development</div>
+    <div>Built with Instrument Serif, Geist &amp; JetBrains Mono</div>
+  </div>
+</footer>
+
+<script>
+// Custom cursor with lerp
+const cursor = document.getElementById('cursor');
+let mouseX = 0, mouseY = 0, curX = 0, curY = 0;
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+(function tick(){
+  curX += (mouseX - curX) * 0.22;
+  curY += (mouseY - curY) * 0.22;
+  cursor.style.left = curX + 'px';
+  cursor.style.top = curY + 'px';
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Lenis smooth scroll
+  let lenis = null;
+  if (window.Lenis && !reduceMotion) {
+    lenis = new Lenis({
+      duration: 1.15,
+      easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      smoothTouch: false
+    });
+    (function raf(time){ lenis.raf(time); requestAnimationFrame(raf); })();
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if (href === '#' || href === '#top') { e.preventDefault(); lenis.scrollTo(0); }
+        else if (href.length > 1) {
+          const target = document.querySelector(href);
+          if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -40 }); }
+        }
+      });
+    });
+  }
+
+  // Scroll reveals
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const revealEls = document.querySelectorAll([
+      '.section-label','.section-title','.section-intro','.char-sheet',
+      '.asset-card','.style-board','.refpack','.workflow-row','.tool-row',
+      '.contact','.footer-top'
+    ].join(','));
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.05 });
+    revealEls.forEach(el => io.observe(el));
+    setTimeout(() => revealEls.forEach(el => el.classList.add('is-in')), 2500);
+  }
+
+  // Nav scroll + progress
+  const navEl = document.querySelector('nav');
+  const navProgress = document.getElementById('navProgress');
+  function onScroll() {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    navEl.classList.toggle('is-scrolled', y > 60);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    navProgress.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
+  }
+  if (lenis) lenis.on('scroll', onScroll);
+  else window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Active nav link
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const sectionMap = new Map();
+  navLinks.forEach(link => {
+    const el = document.getElementById(link.getAttribute('href').slice(1));
+    if (el) sectionMap.set(el, link);
+  });
+  if ('IntersectionObserver' in window && sectionMap.size) {
+    const sio = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const link = sectionMap.get(entry.target);
+        if (link && entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('is-active'));
+          link.classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sectionMap.forEach((_, el) => sio.observe(el));
+  }
+});
+</script>
+</body>
+</html>

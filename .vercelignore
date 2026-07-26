@@ -1,0 +1,11 @@
+# Only public/ is served. Everything below is internal — keep it off Vercel entirely.
+
+.claude/
+job-descriptions/
+*.md
+character-design.html
+75b9b647-5127-44cc-9d70-e8dc4f2ef698.png
+
+.DS_Store
+node_modules/
+.vercel
