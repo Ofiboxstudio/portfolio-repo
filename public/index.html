@@ -397,9 +397,8 @@ section{padding:120px 48px;position:relative}
 /* Shorts — vertical cards in their own row */
 .shorts-row{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:32px 24px;
-  max-width:700px;
 }
 .video-card.short .video-thumb{aspect-ratio:9/16}
 .video-card.short .video-title{font-size:22px}
@@ -672,6 +671,11 @@ section{padding:120px 48px;position:relative}
   .stack-name{font-size:24px;gap:10px}
   .stack-tag{font-size:9px;padding:4px 8px;transform:translateY(-2px)}
 }
+/* Three vertical cards get too narrow below this — drop to two per row */
+@media (max-width:700px){
+  .shorts-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 @media (max-width:480px){
   .stack-row{padding:18px 0;grid-template-columns:28px 1fr;gap:4px 14px}
   .stack-name{font-size:22px}
@@ -1314,6 +1318,7 @@ html.lenis,html.lenis body{height:auto}
 
 /* Staggered grids — delay only applies when transitioning to is-in */
 .js-on .shorts-row .video-card.is-in:nth-child(2){transition-delay:80ms}
+.js-on .shorts-row .video-card.is-in:nth-child(3){transition-delay:160ms}
 .js-on .video-grid .video-card.is-in:nth-child(2){transition-delay:80ms}
 .js-on .video-grid .video-card.is-in:nth-child(3){transition-delay:160ms}
 .js-on .video-grid .video-card.is-in:nth-child(4){transition-delay:240ms}
@@ -1384,7 +1389,7 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
   section{padding:80px 20px}
   .video-grid{grid-template-columns:1fr;gap:32px}
   .video-card.col-7,.video-card.col-5,.video-card.col-4,.video-card.col-8,.video-card.col-6,.video-card.col-12{grid-column:span 1}
-  .shorts-row{max-width:none;gap:24px 16px}
+  .shorts-row{gap:24px 16px}
   .video-card.short .video-title{font-size:18px}
   .video-card.col-12 .video-thumb{aspect-ratio:16/10}
   .about-grid{grid-template-columns:1fr;gap:48px}
@@ -1480,9 +1485,21 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
   <h2 class="section-title">Vertical <em>cartoons.</em></h2>
   <div class="shorts-row">
 
-    <a href="#" class="video-card short" data-video="_auoi4shLg8" data-orientation="vertical" data-hover="play">
+    <a href="#" class="video-card short" data-video="kgxUarJDw4E" data-orientation="vertical" data-hover="play">
       <div class="video-thumb">
         <div class="video-meta-top"><span>01</span><span>Short</span></div>
+        <img src="https://i.ytimg.com/vi/kgxUarJDw4E/oardefault.jpg" alt="Mbappe collecting his Ballon d'Or" loading="lazy">
+        <div class="video-play">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+        </div>
+      </div>
+      <h3 class="video-title">Mbappe</h3>
+      <div class="video-meta">Short · Ballon d'Or ceremony</div>
+    </a>
+
+    <a href="#" class="video-card short" data-video="_auoi4shLg8" data-orientation="vertical" data-hover="play">
+      <div class="video-thumb">
+        <div class="video-meta-top"><span>02</span><span>Short</span></div>
         <img src="https://i.ytimg.com/vi/_auoi4shLg8/oardefault.jpg" alt="Julian Alvarez" loading="lazy">
         <div class="video-play">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
@@ -1494,7 +1511,7 @@ nav.is-scrolled{padding:12px 48px;background:rgba(244,239,229,0.88)}
 
     <a href="#" class="video-card short" data-video="70_PpmoGkS4" data-orientation="vertical" data-hover="play">
       <div class="video-thumb">
-        <div class="video-meta-top"><span>02</span><span>Short</span></div>
+        <div class="video-meta-top"><span>03</span><span>Short</span></div>
         <img src="https://i.ytimg.com/vi/70_PpmoGkS4/oardefault.jpg" alt="Lamine Yamal" loading="lazy">
         <div class="video-play">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
