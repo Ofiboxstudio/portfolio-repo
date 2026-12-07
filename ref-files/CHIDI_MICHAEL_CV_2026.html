@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chidi Michael CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #16202a;
+    --muted: #5b6672;
+    --accent: #1f3b57;
+    --rule: #d6dce2;
+    --chip: #eef2f5;
+  }
+  @page { size: A4; margin: 12mm 15mm 12mm 15mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    font-size: 9.5pt;
+    line-height: 1.36;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* Header */
+  .head { border-bottom: 2px solid var(--accent); padding-bottom: 7pt; margin-bottom: 9pt; }
+  .name { font-size: 22pt; font-weight: 700; letter-spacing: -0.3pt; line-height: 1.1; margin: 0; color: var(--accent); }
+  .headline { font-size: 10.5pt; font-weight: 500; margin: 3pt 0 4pt; color: var(--ink); }
+  .contact { font-size: 8.8pt; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2pt 0; }
+  .contact span + span::before { content: "·"; margin: 0 5pt; color: #9aa5af; }
+  .contact b { font-weight: 500; color: var(--ink); }
+
+  /* Sections */
+  section { margin-bottom: 8pt; }
+  h2 {
+    font-size: 8.6pt; font-weight: 700; letter-spacing: 1.3pt; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 5pt; padding-bottom: 2.5pt; border-bottom: 1px solid var(--rule);
+    break-after: avoid;
+  }
+  p { margin: 0; }
+  .summary { font-size: 9.7pt; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14pt; row-gap: 3pt; }
+  .skill { display: grid; grid-template-columns: 78pt 1fr; column-gap: 6pt; break-inside: avoid; }
+  .skill b { font-weight: 600; color: var(--accent); font-size: 8.9pt; }
+  .skill span { color: var(--ink); font-size: 9.1pt; }
+
+  /* Experience */
+  .job { margin-bottom: 6.5pt; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; break-after: avoid; }
+  .role { font-size: 10.3pt; font-weight: 700; }
+  .org { font-weight: 500; color: var(--accent); }
+  .meta { font-size: 8.8pt; color: var(--muted); white-space: nowrap; text-align: right; }
+  .blurb { font-size: 8.9pt; color: var(--muted); margin: 1pt 0 2.5pt; font-style: italic; break-after: avoid; }
+  .stack { font-size: 8.6pt; color: var(--muted); margin: 1pt 0 2.5pt; break-after: avoid; }
+  .job-head, .blurb, .stack { break-inside: avoid; }
+  .stack b { font-weight: 600; color: var(--accent); }
+  ul { margin: 0; padding-left: 11pt; }
+  li { margin: 0 0 1.5pt; padding-left: 1pt; break-inside: avoid; }
+  li::marker { color: var(--accent); }
+
+  /* Two-col misc */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16pt; }
+  .kv { margin: 0 0 2pt; }
+  .kv b { font-weight: 600; }
+
+  @media screen {
+    body { padding: 24px 16px; max-width: 800px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="head">
+  <h1 class="name">Chidi Michael</h1>
+  <p class="headline">Senior Software Engineer &nbsp;·&nbsp; Full-Stack, System Design &amp; AI Applications &nbsp;·&nbsp; CTO at Ofibox</p>
+  <div class="contact">
+    <span>Nigeria · UTC+1 · Remote</span>
+    <span><b>+234 705 024 1880</b></span>
+    <span><a href="mailto:chididevmaster@gmail.com"><b>chididevmaster@gmail.com</b></a></span>
+    <span><a href="https://github.com/chiddy50">github.com/chiddy50</a></span>
+    <span><a href="https://www.linkedin.com/in/chidi-michael-60048419">linkedin.com/in/chidi-michael-60048419</a></span>
+  </div>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p class="summary">
+    Senior full-stack engineer and technical lead with 7+ years delivering production platforms across government,
+    fintech, health-tech and the creator economy. Currently CTO at Ofibox, where I designed and built an AI-powered
+    storytelling platform from scratch (Express.js, React, Python, LangChain/LangGraph) and took it to paying customers,
+    with $3,000+ in revenue in its first three months and zero payment-gateway downtime. Previously owned the system
+    design, database architecture and implementation of the Nigerian Export Processing Zones Authority's Version 2
+    platform (Laravel, Inertia.js, React), now live in production. Strong in system design, database architecture, hands-on
+    delivery and mentoring developers.
+  </p>
+</section>
+
+<section>
+  <h2>Core Skills</h2>
+  <div class="skills">
+    <div class="skill"><b>Languages</b><span>JavaScript, TypeScript, PHP, Python, Rust, SQL</span></div>
+    <div class="skill"><b>Backend &amp; APIs</b><span>Node.js (Express.js, Nest.js), Laravel, Symfony, REST design, Swagger/OpenAPI, microservices</span></div>
+    <div class="skill"><b>Frontend</b><span>React.js, Next.js, Vue.js, Nuxt.js, Inertia.js, Redux, Progressive Web Apps, WCAG accessibility</span></div>
+    <div class="skill"><b>AI &amp; LLM</b><span>LangChain, LangGraph, LLM pipelines and agents, prompt engineering, generative media</span></div>
+    <div class="skill"><b>Data</b><span>PostgreSQL, MySQL, SQL Server, MongoDB, SQLite, Firebase; schema design, query optimisation, caching</span></div>
+    <div class="skill"><b>Web3</b><span>Solana, @solana/web3.js, Rust on-chain programs, wallet and transaction flows</span></div>
+    <div class="skill"><b>Tools</b><span>Docker (containerised development and deployment), Git/GitHub, Jira</span></div>
+    <div class="skill"><b>Integrations</b><span>Paystack, Flutterwave, Korapay, Stripe, PayPal, Solana Pay, Privy (auth &amp; embedded wallets), OKRA, Twilio</span></div>
+    <div class="skill"><b>Leadership</b><span>System design, technical roadmaps, code review, developer training, technical documentation</span></div>
+    <div class="skill"><b>Quality</b><span>PHPUnit and automated testing, security hardening (XSS, CSRF, SQLi), performance tuning</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Experience</h2>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="role">Chief Technology Officer</span> &nbsp;·&nbsp; <span class="org">Ofibox</span></div>
+      <div class="meta">2025 – Present · Remote</div>
+    </div>
+    <p class="blurb">AI-powered platform that helps creators turn their stories into finished visual content.</p>
+    <p class="stack"><b>Stack:</b> Express.js, React.js, Python, LangChain, LangGraph, Privy</p>
+    <ul>
+      <li>Built the product from zero to production as the founding engineer: system design, database architecture, Express.js API, React.js front end and Python AI services.</li>
+      <li>Took the platform from first release to paying customers, generating $3,000+ in revenue within the first three months of shipping.</li>
+      <li>Architected the payment and account layer on Privy (authentication and embedded wallets), delivering zero payment-gateway downtime since launch.</li>
+      <li>Designed LLM pipelines with LangChain and LangGraph that take a creator's idea through scripting, scene breakdown and media generation as a repeatable, observable workflow.</li>
+      <li>Separated the Node API, Python AI workers and media storage into independently deployable services so long-running generation jobs never block the user-facing app.</li>
+      <li>Set the engineering standards: repository structure, coding conventions, code review and automated testing.</li>
+      <li>Own the technical roadmap and inference-cost strategy, evaluating new generative models as they ship and turning creator feedback into prioritised, shippable features.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="role">Senior Software Engineer</span> &nbsp;·&nbsp; <span class="org">Nigerian Export Processing Zones Authority (NEPZA)</span></div>
+      <div class="meta">2023 – 2025 · Nigeria</div>
+    </div>
+    <p class="blurb">Federal agency that licenses and regulates Nigeria's free trade zones.</p>
+    <p class="stack"><b>Stack:</b> Laravel, Inertia.js, React.js</p>
+    <ul>
+      <li>Owned system design, database architecture and implementation of the agency's Version 2 platform, built with Laravel, Inertia.js and React.js and now running in production.</li>
+      <li>Maintained and extended the Version 1 system while planning its replacement, then designed the migration path so existing records carried over to the new schema.</li>
+      <li>Modelled multi-step application, approval and licensing workflows with role-based access for internal departments and external zone operators, including full audit trails.</li>
+      <li>Delivered a single-codebase React front end driven by Inertia.js, removing the need for a separate API layer and cutting delivery time for new screens.</li>
+      <li>Worked directly with agency stakeholders to translate regulatory rules into system logic, and documented the architecture for the in-house team.</li>
+      <li>Established automated testing and code review practices for the engineering team.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="role">Developer Relations Engineer</span> &nbsp;·&nbsp; <span class="org">Solana Superteam NG</span></div>
+      <div class="meta">2024 – 2025 · Part-time · Nigeria</div>
+    </div>
+    <p class="blurb">Community arm of the Solana ecosystem in Nigeria.</p>
+    <p class="stack"><b>Stack:</b> @solana/web3.js, Rust, React.js, Express.js</p>
+    <ul>
+      <li>Trained junior developers to build on Solana end-to-end: wallets and transactions with @solana/web3.js, on-chain programs in Rust, and full-stack dApps with React.js and Express.js.</li>
+      <li>Designed and delivered hands-on workshops and bootcamp sessions, with reference projects and starter code developers could build from.</li>
+      <li>Mentored cohort members through their first shipped projects and hackathon submissions, reviewing code and unblocking them on tooling.</li>
+      <li>Produced technical content and talks that grew Solana awareness among Nigerian developers.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="role">Lead Backend Engineer</span> &nbsp;·&nbsp; <span class="org">Sproutly Inc</span></div>
+      <div class="meta">Oct 2021 – 2023 · Remote</div>
+    </div>
+    <p class="stack"><b>Stack:</b> PHP, SQL Server, PHPUnit, Docker, Swagger, microservices</p>
+    <ul>
+      <li>Led the backend team and re-architected a monolith into microservices, materially raising scalability and reducing coupling between teams.</li>
+      <li>Cut page load time by ~50% through query optimisation and caching strategies.</li>
+      <li>Designed and launched a public RESTful API with Swagger documentation that sustained 99.9% uptime and gave customers real-time data access.</li>
+      <li>Introduced PHPUnit automated testing across the codebase, halving production bugs.</li>
+      <li>Hardened the platform against XSS and SQL-injection attacks and added application-level error monitoring: zero security incidents over two years.</li>
+      <li>Integrated Paystack, Flutterwave and OKRA payment and open-banking APIs; owned database architectural design and technical documentation.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="role">Lead Software Engineer</span> &nbsp;·&nbsp; <span class="org">Consumer Microfinance Bank</span></div>
+      <div class="meta">Nov 2020 – Sep 2021 · Nigeria</div>
+    </div>
+    <p class="stack"><b>Stack:</b> React.js, Redux, SSR, PWA, Docker</p>
+    <ul>
+      <li>Led a team of developers through planning, execution and delivery of small- and large-scale projects, introducing code reviews and a pull-request workflow.</li>
+      <li>Improved load time by 40% with server-side rendering and code splitting; shipped a Progressive Web App with offline support that lifted engagement and retention.</li>
+      <li>Introduced Redux state management and a reusable component library, cutting feature development time by 20–30%.</li>
+      <li>Reached a 95 Lighthouse accessibility score (WCAG) and 99% on Google's mobile-friendly test; integrated Stripe, PayPal and Twilio.</li>
+      <li>Hardened security with CSRF protection, rate limiting and input validation; packaged services with Docker for consistent local and production environments.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="role">Software Engineer</span> &nbsp;·&nbsp; <span class="org">EHealth4Everyone</span></div>
+      <div class="meta">Feb 2019 – Oct 2020 · Nigeria</div>
+    </div>
+    <p class="stack"><b>Stack:</b> Vue.js, Vuex, CMS, SEO</p>
+    <ul>
+      <li>Reduced page load time from 10s to 1.2s on existing products through lazy loading, code splitting and targeted fixes.</li>
+      <li>Built accessible, responsive interfaces that improved user conversion by 73%; revamped the CMS interface, growing monthly unique visitors by 27.4%.</li>
+      <li>Introduced Vuex state management, improving maintainability and reducing development time by ~25%.</li>
+      <li>Applied SEO best practice and ran code reviews and pair programming to keep quality high.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>

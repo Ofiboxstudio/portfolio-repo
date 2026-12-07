@@ -2,3 +2,6 @@
 .DS_Store
 node_modules/
 *.log
+
+# Internal working docs — not for the public repo
+SETSUKO-DEMO-PACK.md
