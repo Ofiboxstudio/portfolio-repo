@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Chidi Michael</title>
+<meta name="description" content="How Chidi Michael works: approach, the hard problems in AI video, and the full tool stack.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0F0F0E">
+<script>
+document.documentElement.classList.add('js-on');
+(function(){var t='dark';try{t=localStorage.getItem('theme')||'dark'}catch(e){}
+document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html" aria-label="Chidi Michael — home">Chidi <em>Michael</em></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="#about" class="is-active" aria-current="page">About</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="theme-switch" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="dark" aria-pressed="true">Dark</button>
+      <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+    </div>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  </div>
+  <div class="nav-progress" id="navProgress"></div>
+</nav>
+
+<!-- ABOUT -->
+<section id="about" class="page-top">
+  <div class="section-label">01 — About</div>
+  <h2 class="section-title" style="font-size:clamp(40px,5vw,72px);margin-bottom:32px;">Every style, <em>one director.</em></h2>
+  <p class="about-prose">
+    I direct AI-native video — photoreal and stylised — with <em>character consistency</em> across shots and episodes, cinematic composition, and shot-by-shot iteration. Every shot starts as a prompted storyboard, gets generated through trained models, and ends up hand-finished in post. Four years building a one-person studio that ships production-grade work.
+  </p>
+  <p class="about-prose">
+    I work <em>independently</em> — brand adverts, episodic series, and the occasional commissioned short. Horizontal and vertical formats, dialogue-driven or wordless, broadcast quality.
+  </p>
+
+  <div class="capabilities">
+    <span class="cap-pill is-primary">Photoreal &amp; stylised</span>
+    <span class="cap-pill is-primary">Character consistency</span>
+    <span class="cap-pill is-primary">Cinematic composition</span>
+    <span class="cap-pill">Character &amp; element sheets</span>
+    <span class="cap-pill">Episodic series</span>
+    <span class="cap-pill">Brand commercials</span>
+    <span class="cap-pill">Storyboard-driven</span>
+    <span class="cap-pill">Dialogue &amp; lip sync</span>
+    <span class="cap-pill">Vertical &amp; landscape</span>
+    <span class="cap-pill">Production-grade pipeline</span>
+    <span class="cap-pill">AI-native + hand-finished</span>
+    <span class="cap-pill">Custom LoRAs</span>
+    <span class="cap-pill">Fast or crafted</span>
+    <span class="cap-pill">Content engines</span>
+  </div>
+
+  <div class="pov">
+    <div class="pov-label">A point of view</div>
+    <p class="pov-quote">The hardest skill in 2026 isn't generating — it's <em>knowing what to keep.</em> Most prompts return something usable; almost none return something right. The judgment is the craft — whether that's one hero shot or fifty clips this week.</p>
+    <div class="pov-attr">— Chidi Michael, on AI video</div>
+  </div>
+
+  <div class="modes">
+    <div class="modes-head">
+      <span class="modes-label">How I work</span>
+      <h3 class="modes-title">Two gears, <em>same hands.</em></h3>
+      <p class="modes-sub">I match the process to the brief — whether you need one perfect film or seven shorts a week. The craft doesn't change. The cadence does.</p>
+    </div>
+    <div class="modes-grid">
+      <div class="mode-card">
+        <span class="mode-tag">Studio mode</span>
+        <span class="mode-name">Crafted</span>
+        <p class="mode-desc">Character-consistent series, films, and brand spots — built shot by shot and finished to broadcast. Slow exactly where slow pays off.</p>
+        <span class="mode-meta">Series · Films · Premium spots</span>
+      </div>
+      <div class="mode-card is-accent">
+        <span class="mode-tag">Engine mode</span>
+        <span class="mode-name">At speed</span>
+        <p class="mode-desc">High-volume social content on a cadence — fast turnaround, comedy-first, reactive to the moment. Built to feed a channel, not hang in a gallery.</p>
+        <span class="mode-meta">Shorts · Vertical · 4–7 a week</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE — Hard problems -->
+<section id="practice">
+  <div class="section-label">02 — Practice</div>
+  <h2 class="section-title">The hard <em>problems.</em></h2>
+
+  <div class="practice-rows">
+
+    <div class="practice-row">
+      <span class="practice-num">01</span>
+      <div>
+        <div class="practice-claim">Character <em>consistency.</em></div>
+      </div>
+      <div class="practice-detail">
+        <strong>Top Cop</strong> ships across two episodes — same face, same wardrobe, same world. The seam between AI generation and shot-level continuity is where I work. <strong>Character &amp; element sheets</strong> for every cast member and key prop, custom LoRAs for the recurring leads, and a continuity pass before every commit.
+        <br><a href="index.html#films" class="practice-proof">See Top Cop →</a>
+      </div>
+    </div>
+
+    <div class="practice-row">
+      <span class="practice-num">02</span>
+      <div>
+        <div class="practice-claim">Cinematic <em>composition.</em></div>
+      </div>
+      <div class="practice-detail">
+        Every shot has a camera, not a default frame. Dolly, push-in, rack focus, motivated lighting — chosen, not generated. Shot lists before prompts. Camera language as a deliberate craft.
+      </div>
+    </div>
+
+    <div class="practice-row">
+      <span class="practice-num">03</span>
+      <div>
+        <div class="practice-claim">Iteration, <em>dialed to the brief.</em></div>
+      </div>
+      <div class="practice-detail">
+        When a hero shot earns it, I'll burn through a hundred versions to land it. When the brief is volume and speed, I move fast and ship on cadence. Same taste, different throttle — I match the process to what the work actually needs, not the other way round.
+      </div>
+    </div>
+
+    <div class="practice-row">
+      <span class="practice-num">04</span>
+      <div>
+        <div class="practice-claim">Production-grade <em>discipline.</em></div>
+      </div>
+      <div class="practice-detail">
+        Not one-off clips. Dailies, structured review cycles, deliverables on spec. The same process runs on a paid TV commercial as on a concept piece.
+      </div>
+    </div>
+
+    <div class="practice-row">
+      <span class="practice-num">05</span>
+      <div>
+        <div class="practice-claim">Built for <em>every format.</em></div>
+      </div>
+      <div class="practice-detail">
+        Horizontal episodic, square social, 9:16 vertical. Same pipeline, deliverables tailored. Episodic series for YouTube, scroll-stopping cuts for TikTok and Reels, brand spots for broadcast.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!--
+  ============================================================================
+  §05 PROCESS — "Top Cop, broken down" — HIDDEN until image assets are ready
+  ============================================================================
+  Section is wrapped in <template> so it stays in source but does not render.
+  All 4 panels currently use placeholders waiting on real artifacts.
+  Required assets (see GAPS.md B1–B4):
+    • storyboard-panels.png         — AI-generated storyboard grid (Step 01)
+    • character-element-sheets.png  — Top Cop character/element sheets (Step 02)
+    • iteration-grid-shot12.jpg     — 9-tile iteration grid (Step 03)
+    • finishing-aftereffects-screenshot.png  — AE + Topaz finishing (Step 04)
+  TO RE-ENABLE: delete the <template> open and close tags around <section>.
+  Practice §04 Row 03 has the "See the process →" proof link removed for now;
+  add it back when this section returns.
+  ============================================================================
+-->
+<template id="process-section-pending">
+<!-- PROCESS — Case study scaffold -->
+<section id="process">
+  <div class="section-label">03 — Process</div>
+  <h2 class="section-title">Top Cop, <em>broken down.</em></h2>
+
+  <div class="process-intro">
+    <div class="process-meta">
+      <div class="process-meta-row"><dt>Project</dt><dd>Top Cop — Episode 2: The Bake Sale Burst</dd></div>
+      <div class="process-meta-row"><dt>Format</dt><dd>Animated short / 16:9</dd></div>
+      <div class="process-meta-row"><dt>Pipeline</dt><dd>Boards → Refs → Seedance → Topaz → AE</dd></div>
+      <div class="process-meta-row"><dt>Role</dt><dd>Direct, animate, edit, score</dd></div>
+      <div class="process-meta-row"><dt>Duration</dt><dd>14 production days</dd></div>
+    </div>
+    <p class="process-brief">
+      The brief was simple: a cop, a bake sale, a series of escalating mistakes. The hard part was keeping Top Cop's face the same across 47 generated shots — and getting his reactions to read in a medium that defaults to slack expressions.
+    </p>
+  </div>
+
+  <div class="process-panels">
+
+    <div class="process-panel">
+      <div class="process-image">
+        <!-- Replace with: storyboard-panels.png (AI-generated panel grid via GPT-Image-2 or Nano Banana 2) -->
+        <span class="process-image-placeholder">Storyboard panels<br>(GPT-Image-2 / Nano Banana 2)</span>
+      </div>
+      <div class="process-copy">
+        <div class="process-copy-step">Step 01 — Shot list</div>
+        <h3 class="process-copy-title">Prompted <em>storyboards.</em></h3>
+        <p class="process-copy-body">Every episode starts as a series of storyboards generated through GPT-Image-2 and Nano Banana 2 — 47 panels, blocked for beats first. Where the gag lands, where the camera pushes in, where the silence sits. The prompts encode shot composition, character pose, and frame intent.</p>
+        <p class="process-copy-body">This is the cheap layer. Reject hard here, save the video model the work — 80% of bad shots get killed at the board, before a single generation.</p>
+      </div>
+    </div>
+
+    <div class="process-panel is-reversed">
+      <div class="process-image">
+        <!-- Replace with: character-element-sheets.png (Top Cop turnaround + expressions + prop callouts, compiled grid) -->
+        <span class="process-image-placeholder">Character &amp; element sheets<br>(turnaround + expressions + props)</span>
+      </div>
+      <div class="process-copy">
+        <div class="process-copy-step">Step 02 — References</div>
+        <h3 class="process-copy-title">Character &amp; element <em>sheets.</em></h3>
+        <p class="process-copy-body">Every character gets a turnaround sheet — 8 angles, expression strip, wardrobe and scale callouts. Generated through GPT-Image-2 and Nano Banana 2 with rotation prompting, then compiled into a single reference document. Top Cop's sheet is the source of truth for every shot he appears in.</p>
+        <p class="process-copy-body">Props and environment elements get the same treatment — badge, vehicle, bakery interior — locked references pinned to every prompt. The sheets also feed custom LoRA training for the cast that appears across multiple episodes.</p>
+      </div>
+    </div>
+
+    <div class="process-panel">
+      <div class="process-image">
+        <!-- Replace with: iteration-grid-shot12.jpg (12-tile grid of one shot's evolution) -->
+        <span class="process-image-placeholder">Iteration grid — shot 12<br>(version 1 → version 87)</span>
+      </div>
+      <div class="process-copy">
+        <div class="process-copy-step">Step 03 — Iteration</div>
+        <h3 class="process-copy-title">100+ versions <em>per shot.</em></h3>
+        <p class="process-copy-body">Most shots take 60–120 generations. I keep every version, tagged. The accepted version usually isn't the "best looking" — it's the one whose timing, pose, and expression match the storyboard intent.</p>
+        <p class="process-copy-body">Rejection is the craft. I can walk through any shot and tell you which iteration made it and why.</p>
+      </div>
+    </div>
+
+    <div class="process-panel is-reversed">
+      <div class="process-image">
+        <!-- Replace with: consistency-qc-grid.png (frame-grabs of every shot in a sequence, compared at 100% against the reference sheet) -->
+        <span class="process-image-placeholder">Continuity check<br>(frame-grabs vs. reference sheet)</span>
+      </div>
+      <div class="process-copy">
+        <div class="process-copy-step">Step 04 — Continuity</div>
+        <h3 class="process-copy-title">Drift, caught <em>before the cut.</em></h3>
+        <p class="process-copy-body">Consistency isn't a prompt, it's a checkpoint. Before anything gets assembled, every shot in a sequence is frame-grabbed and compared at 100% against the character sheet — hair part, collar line, prop position, iris colour. Anything that has drifted gets regenerated, not patched in post.</p>
+        <p class="process-copy-body">For dialogue work the same discipline runs on audio: one voice ID per character, locked across every line in the sequence, lipsync checked per line rather than per shot. A face that holds and a voice that wanders reads worse than neither.</p>
+      </div>
+    </div>
+
+    <div class="process-panel">
+      <div class="process-image">
+        <!-- Replace with: finishing-aftereffects-screenshot.png (AE timeline + Topaz upscale comparison) -->
+        <span class="process-image-placeholder">Finishing in After Effects<br>(timeline + Topaz upscale)</span>
+      </div>
+      <div class="process-copy">
+        <div class="process-copy-step">Step 05 — Finish</div>
+        <h3 class="process-copy-title">Hand-finished, to <em>broadcast.</em></h3>
+        <p class="process-copy-body">Generated shots get assembled in After Effects with hand-cut transitions, color grading, and the audio bed. Topaz Video AI takes everything to 4K. The final cut never looks like a raw AI render — that's the point.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+</template>
+<!-- ====== END §05 PROCESS (hidden via template) ====== -->
+
+<!-- STACK -->
+<section id="stack">
+  <div class="section-label">03 — The Stack</div>
+  <h2 class="section-title">Every <em>tool.</em></h2>
+
+  <div class="stack-groups">
+
+    <div class="stack-group">
+      <div class="stack-group-head">
+        <span class="stack-group-bullet">✦</span>
+        <span class="stack-group-label">Image generation</span>
+        <span class="stack-group-count">06 tools</span>
+      </div>
+      <div class="stack-rows">
+        <div class="stack-row">
+          <span class="stack-num">01</span>
+          <span class="stack-name">Midjourney v8.1</span>
+          <span class="stack-use">Stylized character art and base-frame concepts</span>
+        </div>
+        <div class="stack-row">
+          <span class="stack-num">02</span>
+          <span class="stack-name">Nano Banana 2.1</span>
+          <span class="stack-use">Character identity consistency across panels and edits</span>
+        </div>
+        <div class="stack-row">
+          <span class="stack-num">03</span>
+          <span class="stack-name">GPT Image 2.5 &amp; 2.6</span>
+          <span class="stack-use">Character sheets and precise scene edits with text</span>
+        </div>
+        <div class="stack-row">
+          <span class="stack-num">04</span>
+          <span class="stack-name">Seedream 5.5</span>
+          <span class="stack-use">Photoreal key frames and product stills for advert work</span>
+        </div>
+        <div class="stack-row">
+          <span class="stack-num">05</span>
+          <span class="stack-name">Seedream 5 Pro</span>
+          <span class="stack-use">High-resolution hero stills and multi-reference edits</span>
+        </div>
+        <div class="stack-row">
+          <span class="stack-num">06</span>
+          <span class="stack-name">FLUX.2</span>
+          <span class="stack-use">High-fidelity backgrounds and multi-reference cast rendering</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack-group">
+      <div class="stack-group-head">
+        <span class="stack-group-bullet">✦</span>
+        <span class="stack-group-label">Video generation</span>
+        <span class="stack-group-count">05 tools</span>
+      </div>
+      <div class="stack-rows">
+        <div class="stack-row">
+          <span class="stack-num">07</span>
+          <span class="stack-name">Seedance 2.5</span>
+          <span class="stack-use">Image-to-video with synced audio and camera direction</span>
+        </div>
+        <div class="stack-row">
+          <span class="stack-num">08</span>
+          <span class="stack-name">Kling 4</span>
+          <span class="stack-use">Multi-shot storyboard video with character consistency</span>
+        </div>
+        <div class="stack-row">
+          <span class="stack-num">09</span>
+          <span class="stack-name">Runway Gen-4</span>
+          <span class="stack-use">Cinematic camera language and motion brush for ad work</span>
+        </div>
+        <div class="stack-row">
+          <span class="stack-num">10</span>
+          <span class="stack-name">Veo 3.1</span>
+          <span class="stack-use">Long-form coherence and native audio for feature pieces</span>
+        </div>
+        <div class="stack-row">
+          <span class="stack-num">11</span>
+          <span class="stack-name">Grok Imagine</span>
+          <span class="stack-use">Fast image-to-video with native audio for short clips</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack-group">
+      <div class="stack-group-head">
+        <span class="stack-group-bullet">✦</span>
+        <span class="stack-group-label">Pipeline &amp; post</span>
+        <span class="stack-group-count">03 tools</span>
+      </div>
+      <div class="stack-rows">
+        <div class="stack-row">
+          <span class="stack-num">12</span>
+          <span class="stack-name">Custom LoRAs</span>
+          <span class="stack-use">Character LoRAs trained on sheets for series-level continuity</span>
+        </div>
+        <div class="stack-row">
+          <span class="stack-num">13</span>
+          <span class="stack-name">Topaz Video AI</span>
+          <span class="stack-use">Upscaling and frame interpolation to broadcast spec</span>
+        </div>
+        <div class="stack-row">
+          <span class="stack-num">14</span>
+          <span class="stack-name">Adobe After Effects</span>
+          <span class="stack-use">Finishing, compositing, and final assembly</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack-group">
+      <div class="stack-group-head">
+        <span class="stack-group-bullet">✦</span>
+        <span class="stack-group-label">Audio</span>
+        <span class="stack-group-count">02 tools</span>
+      </div>
+      <div class="stack-rows">
+        <div class="stack-row">
+          <span class="stack-num">15</span>
+          <span class="stack-name">ElevenLabs</span>
+          <span class="stack-use">Character voice generation and dialogue synthesis</span>
+        </div>
+        <div class="stack-row">
+          <span class="stack-num">16</span>
+          <span class="stack-name">Suno</span>
+          <span class="stack-use">Original score and music beds for episodic work</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack-group">
+      <div class="stack-group-head">
+        <span class="stack-group-bullet">✦</span>
+        <span class="stack-group-label">Character &amp; storyboard</span>
+        <span class="stack-group-count">02 tools</span>
+      </div>
+      <div class="stack-rows">
+        <div class="stack-row">
+          <span class="stack-num">17</span>
+          <span class="stack-name">Morphic Studio</span>
+          <span class="stack-use">Storyboarding, character training, and shot composition</span>
+        </div>
+        <div class="stack-row is-inhouse">
+          <span class="stack-num">18</span>
+          <span class="stack-name">Ofibox <span class="stack-tag">In-house</span></span>
+          <span class="stack-use">Character customisation and shot planning, built by hand</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding:0;">
+  <div class="contact">
+    <div class="contact-grid">
+      <div class="contact-header">
+        <div class="section-label" style="color:var(--tangerine);">04 — Contact</div>
+        <h2 class="section-title" style="font-size:clamp(40px,6vw,80px);margin-bottom:0;">
+          Pitch a <em style="color:var(--tangerine);">project.</em>
+        </h2>
+        <p class="contact-prose">
+          Commercials, music videos, character series, or something I haven't thought of. Tell me what you're imagining — I read every message.
+        </p>
+      </div>
+
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:chididevmaster@gmail.com">
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-value">chididevmaster@gmail.com</span>
+          <span class="contact-link-arrow">→</span>
+        </a>
+        <a class="contact-link" href="https://x.com/ii_am_chidi" target="_blank" rel="noopener">
+          <span class="contact-link-label">X</span>
+          <span class="contact-link-value">@ii_am_chidi</span>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+        <p class="contact-note">I reply within 48 hours. No NDA needed for a first chat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="section-label">Get in touch</div>
+      <h3 class="footer-headline">Let's make something <em>strange.</em></h3>
+      <a href="mailto:chididevmaster@gmail.com" class="footer-email">chididevmaster@gmail.com →</a>
+    </div>
+    <div class="footer-col">
+      <h4>Sitemap</h4>
+      <ul>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Elsewhere</h4>
+      <ul>
+        <li><a href="https://x.com/ii_am_chidi" target="_blank" rel="noopener">X (Twitter)</a></li>
+        <li><a href="mailto:chididevmaster@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 — Chidi Michael</div>
+    <div>Built with Instrument Serif, Geist &amp; JetBrains Mono</div>
+    <div>Last updated 08.12.2026</div>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>
