@@ -74,7 +74,7 @@ document.addEventListener('keydown', e => {
     buffer = (buffer + e.key.toLowerCase()).slice(-4);
     if (buffer === 'draw') {
         const doodle = document.createElement('div');
-        doodle.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-family:Instrument Serif,serif;font-size:200px;color:#FF5722;font-style:italic;z-index:10000;pointer-events:none;animation:fadeout 2s forwards;';
+        doodle.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--font-display);font-size:200px;color:#FF5722;font-style:italic;z-index:10000;pointer-events:none;animation:fadeout 2s forwards;';
         doodle.textContent = '✦';
         document.body.appendChild(doodle);
         setTimeout(() => doodle.remove(), 2000);
@@ -156,12 +156,19 @@ document.addEventListener('DOMContentLoaded', function () {
   // Nav scroll behavior + progress bar
   const navEl = document.querySelector('nav');
   const navProgress = document.getElementById('navProgress');
+  const contactFab = document.getElementById('contactFab');
+  const contactEl = document.getElementById('contact');
   function onScroll() {
     const y = window.scrollY || document.documentElement.scrollTop;
     navEl.classList.toggle('is-scrolled', y > 60);
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const pct = max > 0 ? Math.min(100, (y / max) * 100) : 0;
     navProgress.style.width = pct + '%';
+    // Floating contact button: show after the first screen, hide once the contact section is on screen
+    if (contactFab && contactEl) {
+      const reached = contactEl.getBoundingClientRect().top < window.innerHeight - 80;
+      contactFab.classList.toggle('is-visible', y > window.innerHeight * 0.6 && !reached);
+    }
   }
   if (lenis) {
     lenis.on('scroll', onScroll);
