@@ -32,6 +32,119 @@ if (navRoot && navToggle) {
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 }
 
+// Documentaries carousel — slides on its own, forever, and stops while the pointer is over it.
+// Built before the video-modal code below so the copied cards can open videos too.
+(function () {
+    const strip = document.getElementById('docCarousel');
+    if (!strip || matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // reduce motion: leave it as a normal swipe row
+    const track = strip.querySelector('.doc-track');
+    const originals = Array.from(track.children);
+    if (originals.length < 2) return;
+
+    // One copy of every card goes on the end, so when the first set has slid out of view
+    // the copy is in exactly the same place and we can jump back without anyone seeing it.
+    originals.forEach(card => {
+        const copy = card.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');   // screen readers hear each video once
+        copy.setAttribute('tabindex', '-1');        // Tab key skips the copies
+        track.appendChild(copy);
+    });
+    track.querySelectorAll('.video-card').forEach(c => c.classList.add('is-in'));   // no fade-in for cards that slide in
+    strip.classList.add('is-auto');
+
+    const SPEED = 40;          // pixels per second
+    const DIRECTION = 1;       // 1 = cards travel right → left (next video comes in from the right). -1 = the other way.
+    let loopWidth = 0;         // width of one full set of cards, including the gap after it
+    let offset = 0;            // how far the track has slid
+    let speed = 0;             // current speed; eases toward the target so starts and stops are soft
+    let hovering = false, holding = false, focused = false, dragging = false, onScreen = true, looping = false;
+    let resumeTimer = null, last = 0;
+
+    function measure() {
+        loopWidth = track.children[originals.length].offsetLeft - originals[0].offsetLeft;
+    }
+    function wrap(x) { return ((x % loopWidth) + loopWidth) % loopWidth; }
+    function paint() { track.style.transform = `translate3d(${-offset}px,0,0)`; }
+    function modalOpen() { const m = document.getElementById('modal'); return m && m.classList.contains('active'); }
+
+    function frame(now) {
+        const dt = Math.min(0.05, (now - last) / 1000 || 0);
+        last = now;
+        const stopped = hovering || holding || focused || dragging || modalOpen();
+        const target = stopped ? 0 : SPEED * DIRECTION;
+        speed += (target - speed) * Math.min(1, dt * 6);        // about a quarter-second ease in and out
+        if (!dragging && Math.abs(speed) > 0.01) { offset = wrap(offset + speed * dt); paint(); }
+        if (onScreen) requestAnimationFrame(frame); else looping = false;
+    }
+    function start() { if (looping) return; looping = true; last = performance.now(); requestAnimationFrame(frame); }
+
+    measure();
+    new ResizeObserver(() => { measure(); offset = wrap(offset); paint(); }).observe(track);
+    // Only animate while the strip is on screen (saves battery)
+    new IntersectionObserver(entries => {
+        onScreen = entries[0].isIntersecting;
+        if (onScreen) start();
+    }).observe(strip);
+    // Cards waiting off to the right would otherwise load late and slide in blank,
+    // so load every thumbnail once the strip is close to the screen.
+    const preload = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting) return;
+        track.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+        preload.disconnect();
+    }, { rootMargin: '800px 0px' });
+    preload.observe(strip);
+    start();
+
+    // Mouse: stop on hover, carry on when the pointer leaves
+    strip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+    strip.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hovering = false; });
+
+    // Keyboard (Tab key only, not mouse clicks): stop while a card has focus, and bring that card into view
+    strip.addEventListener('focusin', e => {
+        if (!e.target.matches(':focus-visible')) return;
+        focused = true;
+        const card = e.target.closest('.video-card');
+        if (card) { offset = wrap(card.offsetLeft - originals[0].offsetLeft - 48); paint(); }
+    });
+    strip.addEventListener('focusout', () => { focused = false; });
+    // Browsers scroll a hidden-overflow box to show a focused link; undo that, the slide handles it
+    strip.addEventListener('scroll', () => { strip.scrollLeft = 0; });
+
+    // Touch / pen: hold to stop, drag sideways to move through it; it carries on 2s after letting go
+    let startX = 0, startY = 0, startOffset = 0, moved = false, decided = false, pid = null;
+    strip.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'mouse') return;
+        clearTimeout(resumeTimer);
+        pid = e.pointerId; startX = e.clientX; startY = e.clientY; startOffset = offset;
+        moved = false; decided = false; holding = true;
+    });
+    strip.addEventListener('pointermove', e => {
+        if (e.pointerId !== pid) return;
+        const dx = e.clientX - startX, dy = e.clientY - startY;
+        if (!decided && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+            decided = true;
+            if (Math.abs(dx) > Math.abs(dy)) { dragging = moved = true; strip.classList.add('is-dragging'); strip.setPointerCapture(pid); }
+        }
+        if (dragging) { offset = wrap(startOffset - dx); paint(); }
+    });
+    function release(e) {
+        if (e.pointerId !== pid) return;
+        pid = null; dragging = false; strip.classList.remove('is-dragging');
+        resumeTimer = setTimeout(() => { holding = false; }, 2000);
+    }
+    strip.addEventListener('pointerup', release);
+    strip.addEventListener('pointercancel', release);
+    // A drag is not a tap — don't open a video at the end of a swipe
+    strip.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+
+    // Trackpad: a sideways two-finger swipe moves the strip
+    strip.addEventListener('wheel', e => {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        offset = wrap(offset + e.deltaX); paint();
+    }, { passive: false });
+})();
+
 // Modal video playback (only on pages that have videos)
 if (document.getElementById('modal')) {
     const modal = document.getElementById('modal');
@@ -101,7 +214,9 @@ document.addEventListener('DOMContentLoaded', function () {
       lenis.raf(time);
       requestAnimationFrame(lenisRaf);
     })();
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
+    // Video cards also use href="#" but open the player, so they are left out here
+    // (otherwise every video click scrolled the page back to the top behind the player).
+    document.querySelectorAll('a[href^="#"]:not([data-video])').forEach(a => {
       a.addEventListener('click', e => {
         const href = a.getAttribute('href');
         if (href === '#' || href === '#top') {

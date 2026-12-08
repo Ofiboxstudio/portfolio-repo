@@ -1497,6 +1497,51 @@ nav.is-scrolled{padding:12px 48px;background:var(--nav-bg-strong)}
   margin-bottom:56px;
 }
 
+.section-intro a{color:var(--fg);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:color 0.3s}
+.section-intro a:hover{color:var(--tangerine)}
+
+/* Documentaries carousel.
+   Default (no JavaScript, or "reduce motion" on): a row you scroll or swipe sideways.
+   With JavaScript: .is-auto — site.js slides the track on its own and stops on hover. */
+.doc-carousel{
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  outline:none;
+}
+.doc-carousel::-webkit-scrollbar{display:none}
+.doc-track{
+  display:flex;
+  gap:24px;
+  width:max-content;
+}
+.doc-card{
+  flex:0 0 auto;
+  width:clamp(260px,30vw,400px);
+  scroll-snap-align:start;
+}
+.doc-carousel.is-auto{
+  overflow:hidden;
+  scroll-snap-type:none;
+  touch-action:pan-y;                       /* up/down still scrolls the page; sideways drags move the strip */
+  /* soft fade at both ends so cards slide in and out instead of being cut */
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%);
+}
+.doc-carousel.is-auto .doc-track{will-change:transform}
+.doc-carousel.is-dragging{cursor:grabbing}
+.doc-carousel.is-dragging .doc-card{pointer-events:none}
+.doc-card img{-webkit-user-drag:none;user-select:none}
+@media (max-width:600px){
+  .doc-track{gap:16px}
+  .doc-card{width:78vw}
+  .doc-carousel.is-auto{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);
+            mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);
+  }
+}
+
 /* Art-style pill on advert thumbnails (Photoreal / Stylised 3D) */
 .video-meta-top{align-items:center}
 .video-meta-top .style-tag{

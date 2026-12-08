@@ -318,48 +318,150 @@ document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})
   </div>
 </section>
 
-<!-- DOCUMENTARIES -->
+<!-- DOCUMENTARIES — client work for the Siegecraft YouTube channel.
+     Shown as a strip that slides on its own and stops while the pointer is over it.
+     site.js copies the cards once so the loop has no gap. Without JavaScript, or with
+     "reduce motion" switched on, it is a normal row you can swipe or scroll sideways. -->
 <section id="documentaries">
   <div class="section-label">04 — Documentaries</div>
-  <h2 class="section-title">History, <em>drawn.</em></h2>
-  <div class="video-grid">
+  <h2 class="section-title has-intro">History, <em>drawn.</em></h2>
+  <p class="section-intro">Castle-history documentaries I make for <a href="https://www.youtube.com/@siegecrafthistory" target="_blank" rel="noopener">Siegecraft</a>, a client's YouTube channel.</p>
+  <div class="doc-carousel" id="docCarousel" role="region" aria-roledescription="carousel" aria-label="Siegecraft documentaries" tabindex="-1">
+    <div class="doc-track">
 
-    <a href="#" class="video-card col-4" data-video="pq0wLYMoyZk" data-hover="play">
-      <div class="video-thumb">
-        <div class="video-meta-top"><span>01</span><span>Documentary</span></div>
-        <img src="https://i.ytimg.com/vi/pq0wLYMoyZk/hq720.jpg" alt="From Wood to Stone" loading="lazy">
-        <div class="video-play">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+      <a href="#" class="video-card doc-card" data-video="pq0wLYMoyZk" data-hover="play">
+        <div class="video-thumb">
+          <div class="video-meta-top"><span>01</span><span class="style-tag">Siegecraft</span></div>
+          <img src="https://i.ytimg.com/vi/pq0wLYMoyZk/hq720.jpg" alt="How a Forgotten Balcony Covered a Castle's Blind Spot" loading="lazy">
+          <div class="video-play">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+          </div>
         </div>
-      </div>
-      <h3 class="video-title">From Wood to Stone</h3>
-      <div class="video-meta">Documentary · Evolution of castle defenses</div>
-    </a>
+        <h3 class="video-title">How a Forgotten Balcony Covered a Castle's Blind Spot</h3>
+        <div class="video-meta">Client documentary · Castle defences</div>
+      </a>
 
-    <a href="#" class="video-card col-4" data-video="27xpcRGHyw8" data-hover="play">
-      <div class="video-thumb">
-        <div class="video-meta-top"><span>02</span><span>Documentary</span></div>
-        <img src="https://i.ytimg.com/vi/27xpcRGHyw8/hq720.jpg" alt="The Square Holes" loading="lazy">
-        <div class="video-play">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+      <a href="#" class="video-card doc-card" data-video="27xpcRGHyw8" data-hover="play">
+        <div class="video-thumb">
+          <div class="video-meta-top"><span>02</span><span class="style-tag">Siegecraft</span></div>
+          <img src="https://i.ytimg.com/vi/27xpcRGHyw8/hq720.jpg" alt="Don't Walk Past These Ghost Holes in Castle Walls" loading="lazy">
+          <div class="video-play">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+          </div>
         </div>
-      </div>
-      <h3 class="video-title">The Square Holes</h3>
-      <div class="video-meta">Documentary · Castle architecture, explained</div>
-    </a>
+        <h3 class="video-title">Don't Walk Past These Ghost Holes in Castle Walls</h3>
+        <div class="video-meta">Client documentary · Castle architecture</div>
+      </a>
 
-    <a href="#" class="video-card col-4" data-video="6YzrYV_PKgs" data-hover="play">
-      <div class="video-thumb">
-        <div class="video-meta-top"><span>03</span><span>Documentary</span></div>
-        <img src="https://i.ytimg.com/vi/6YzrYV_PKgs/hq720.jpg" alt="Fake vs. Real" loading="lazy">
-        <div class="video-play">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+      <a href="#" class="video-card doc-card" data-video="6YzrYV_PKgs" data-hover="play">
+        <div class="video-thumb">
+          <div class="video-meta-top"><span>03</span><span class="style-tag">Siegecraft</span></div>
+          <img src="https://i.ytimg.com/vi/6YzrYV_PKgs/hq720.jpg" alt="Fake vs. Real: The Truth About Medieval Castle Reconstructions" loading="lazy">
+          <div class="video-play">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+          </div>
         </div>
-      </div>
-      <h3 class="video-title">Fake vs. Real</h3>
-      <div class="video-meta">Documentary · Castle reconstructions</div>
-    </a>
+        <h3 class="video-title">Fake vs. Real: The Truth About Medieval Castle Reconstructions</h3>
+        <div class="video-meta">Client documentary · Reconstructions</div>
+      </a>
 
+      <a href="#" class="video-card doc-card" data-video="phsByGPTfuE" data-hover="play">
+        <div class="video-thumb">
+          <div class="video-meta-top"><span>04</span><span class="style-tag">Siegecraft</span></div>
+          <img src="https://i.ytimg.com/vi/phsByGPTfuE/hq720.jpg" alt="How a Nearly Demolished Ruin Became a Fairytale Castle" loading="lazy">
+          <div class="video-play">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+          </div>
+        </div>
+        <h3 class="video-title">How a Nearly Demolished Ruin Became a Fairytale Castle</h3>
+        <div class="video-meta">Client documentary · Castle restoration</div>
+      </a>
+
+      <a href="#" class="video-card doc-card" data-video="S21x_r1c9gI" data-hover="play">
+        <div class="video-thumb">
+          <div class="video-meta-top"><span>05</span><span class="style-tag">Siegecraft</span></div>
+          <img src="https://i.ytimg.com/vi/S21x_r1c9gI/hq720.jpg" alt="How a Rare Castle Weapon Became a Hollywood Favourite" loading="lazy">
+          <div class="video-play">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+          </div>
+        </div>
+        <h3 class="video-title">How a Rare Castle Weapon Became a Hollywood Favourite</h3>
+        <div class="video-meta">Client documentary · Weapons on film</div>
+      </a>
+
+      <a href="#" class="video-card doc-card" data-video="Cm_4yUtvUDo" data-hover="play">
+        <div class="video-thumb">
+          <div class="video-meta-top"><span>06</span><span class="style-tag">Siegecraft</span></div>
+          <img src="https://i.ytimg.com/vi/Cm_4yUtvUDo/hq720.jpg" alt="The Attackers Turned Their Own Houses Into Siege Tunnels" loading="lazy">
+          <div class="video-play">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+          </div>
+        </div>
+        <h3 class="video-title">The Attackers Turned Their Own Houses Into Siege Tunnels</h3>
+        <div class="video-meta">Client documentary · Siege tunnels</div>
+      </a>
+
+      <a href="#" class="video-card doc-card" data-video="tES-IYG985k" data-hover="play">
+        <div class="video-thumb">
+          <div class="video-meta-top"><span>07</span><span class="style-tag">Siegecraft</span></div>
+          <img src="https://i.ytimg.com/vi/tES-IYG985k/hq720.jpg" alt="The One Hole Every Castle Had to Have" loading="lazy">
+          <div class="video-play">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+          </div>
+        </div>
+        <h3 class="video-title">The One Hole Every Castle Had to Have</h3>
+        <div class="video-meta">Client documentary · Castle architecture</div>
+      </a>
+
+      <a href="#" class="video-card doc-card" data-video="rPZ8PazAk6s" data-hover="play">
+        <div class="video-thumb">
+          <div class="video-meta-top"><span>08</span><span class="style-tag">Siegecraft</span></div>
+          <img src="https://i.ytimg.com/vi/rPZ8PazAk6s/hq720.jpg" alt="How King John Turned 40 Pigs Into Siege Fuel" loading="lazy">
+          <div class="video-play">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+          </div>
+        </div>
+        <h3 class="video-title">How King John Turned 40 Pigs Into Siege Fuel</h3>
+        <div class="video-meta">Client documentary · Medieval sieges</div>
+      </a>
+
+      <a href="#" class="video-card doc-card" data-video="dzSAPpnk6PI" data-hover="play">
+        <div class="video-thumb">
+          <div class="video-meta-top"><span>09</span><span class="style-tag">Siegecraft</span></div>
+          <img src="https://i.ytimg.com/vi/dzSAPpnk6PI/hq720.jpg" alt="How Hundreds Were Trapped in a Castle Siege All Winter" loading="lazy">
+          <div class="video-play">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+          </div>
+        </div>
+        <h3 class="video-title">How Hundreds Were Trapped in a Castle Siege All Winter</h3>
+        <div class="video-meta">Client documentary · Medieval sieges</div>
+      </a>
+
+      <a href="#" class="video-card doc-card" data-video="8uIUjz7zhUE" data-hover="play">
+        <div class="video-thumb">
+          <div class="video-meta-top"><span>10</span><span class="style-tag">Siegecraft</span></div>
+          <img src="https://i.ytimg.com/vi/8uIUjz7zhUE/hq720.jpg" alt="How a Roman Catapult Got Mistaken for a Medieval One" loading="lazy">
+          <div class="video-play">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+          </div>
+        </div>
+        <h3 class="video-title">How a Roman Catapult Got Mistaken for a Medieval One</h3>
+        <div class="video-meta">Client documentary · Siege engines</div>
+      </a>
+
+      <a href="#" class="video-card doc-card" data-video="Gg8h44dKTKk" data-hover="play">
+        <div class="video-thumb">
+          <div class="video-meta-top"><span>11</span><span class="style-tag">Siegecraft</span></div>
+          <img src="https://i.ytimg.com/vi/Gg8h44dKTKk/hq720.jpg" alt="Five Castle Myths on Trial. Two Come Back True" loading="lazy">
+          <div class="video-play">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="#0F0F0E"><path d="M5 3v14l12-7z"/></svg>
+          </div>
+        </div>
+        <h3 class="video-title">Five Castle Myths on Trial. Two Come Back True</h3>
+        <div class="video-meta">Client documentary · Castle myths</div>
+      </a>
+
+    </div>
   </div>
 </section>
 
